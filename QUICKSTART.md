@@ -8,7 +8,6 @@
 
 1. [Releases](https://github.com/animtools/OtoHUD/releases) を開く。
 2. 最新リリースの **`OtoHUD-v<バージョン>-portable-x64.zip`** をダウンロードする。
-   ⚠ ファイル名に `-portable-dev` が付いたものは**開発用**です。配布対象ではありません。
 3. zip を好きなフォルダに解凍する。
 4. **otohud.exe** をダブルクリックして起動する。
 
