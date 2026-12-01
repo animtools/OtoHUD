@@ -2,6 +2,6 @@ OtoHUD - License
 
 Copyright (c) animtools (Shinosuke). All rights reserved.
 
-本ソフトウェアはオープンソースではありません。配布されているバイナリ（otohud.exe 等）の利用は、別途定める利用規約に従うものとします。無断での再配布・改変は禁止します。本体は無料です。収益化した配信・動画での利用や、会社の PC での利用もできます。
+本ソフトウェアはオープンソースではありません。配布されているバイナリ（otohud.exe 等）の利用は、利用規約（同じリポジトリの TERMS.md）に従うものとします。無断での再配布・改変は禁止します。本体は無料です。収益化した配信・動画での利用や、会社の PC での利用もできます。
 
-This software is proprietary. Use of the distributed binaries is subject to separate terms of use. Redistribution and modification without permission are prohibited. The app itself is free of charge. You may use it in monetized streams and videos, and on company PCs.
+This software is proprietary. Use of the distributed binaries is subject to the terms of use (TERMS.md in this repository, in Japanese). Redistribution and modification without permission are prohibited. The app itself is free of charge. You may use it in monetized streams and videos, and on company PCs.
