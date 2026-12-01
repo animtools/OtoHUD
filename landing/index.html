@@ -474,6 +474,7 @@
       <a href="#demo">体験デモ</a>
       <a href="#persona">こんな人に</a>
       <a href="#features">機能</a>
+      <a href="#pricing">料金</a>
       <a href="#faq">FAQ</a>
       <a href="#download" class="btn btn-primary">無料ダウンロード</a>
     </nav>
@@ -494,7 +495,7 @@
       <a href="#download" class="btn btn-primary btn-lg">⬇ 無料でダウンロード</a>
       <a href="#demo" class="btn btn-ghost btn-lg">ブラウザで体験する</a>
     </div>
-    <p class="hero-note">zip を解凍して exe を起動するだけ。レジストリを汚しません。</p>
+    <p class="hero-note">zip を解凍して exe を起動するだけ。本体は無料です。</p>
 
     <!-- HUD mock -->
     <div class="hud-stage" aria-hidden="true">
@@ -533,7 +534,7 @@
       </div>
     </div>
     <p class="demo-caption reveal">
-      製品版ではこの音を <strong>.otopack</strong> で丸ごと差し替え可能。SE・ボイスの2レイヤーで、あなただけの打鍵音が作れます。
+      アプリでは、この音を<strong>公式パック</strong>や自分で選んだ音に差し替えられます。キーごとに音を選んで、あなただけの打鍵音が作れます。
     </p>
   </div>
 </section>
@@ -556,19 +557,19 @@
         <span class="persona-emoji">🎬</span>
         <div class="persona-who">解説動画・チュートリアル制作者</div>
         <h3>キーテロップの手打ち、<br>今日で終わり</h3>
-        <p>録画の段階でショートカットが画面に焼き込まれるから、<strong>編集でテロップを打つ時間がまるごと消えます</strong>。キーキャップ／フラット／バッジの3スタイルで動画のトーンにも合わせられる。</p>
+        <p>録画の段階でショートカットが画面に焼き込まれるから、<strong>編集でテロップを打つ時間がまるごと消えます</strong>。キーの札の形を5種から選んで、動画のトーンにも合わせられる。</p>
       </div>
       <div class="persona reveal" style="--pc:#34d399">
         <span class="persona-emoji">👩‍🏫</span>
         <div class="persona-who">登壇者・講師・ライブコーディング</div>
         <h3>ショートカットが<br>そのまま教材になる</h3>
-        <p>「Ctrl+Shift+P です」と口で言うより、画面に出るほうが早い。<strong>アプリ別のショートカット登録＋チートシート表示</strong>で、受講者は目で追うだけ。修飾キーを押すと候補が出るカンペ表示も。</p>
+        <p>「Ctrl+Shift+P です」と口で言うより、画面に出るほうが早い。<strong>アプリ別のショートカット登録</strong>で、操作の名前がそのまま画面に出ます。受講者は目で追うだけ。</p>
       </div>
       <div class="persona reveal" style="--pc:#fbbf24">
         <span class="persona-emoji">🎧</span>
         <div class="persona-who">打鍵音・ASMR 好き</div>
         <h3>打つたび、気持ちいい。<br>作業が捗る打鍵体験</h3>
-        <p>キーごとに音を割り当てて、<strong>音量・ピッチ・再生速度まで調整可能</strong>。SE レイヤーとボイスレイヤーを重ねて、静電容量風でも、タイプライター風でも、推しボイスでも。仕事道具が趣味の道具になる。</p>
+        <p>キーごとに音を割り当てて、<strong>音量・ピッチ・再生速度まで調整可能</strong>。静電容量風でも、タイプライター風でも。仕事道具が趣味の道具になる。</p>
       </div>
     </div>
   </div>
@@ -579,14 +580,12 @@
   <div class="container split">
     <div class="reveal">
       <span class="sec-eyebrow">Why OtoHUD</span>
-      <h2>キー表示ツールは他にもある。<br><span class="amber">「音」まで設計できる</span>のは<br>OtoHUD だけ。</h2>
+      <h2>キー表示ツールは他にもある。<br><span class="amber">「音」まで設計できる</span>のが<br>OtoHUD。</h2>
       <p>ただキーを表示するだけなら、選択肢はいくつもあります。OtoHUD が違うのは、<strong>入力イベントひとつひとつに「どの音を、どう鳴らすか」を設計できる</strong>こと。</p>
       <ul class="check-list">
         <li>イベント単位で音を割り当て（ミュート / 音量 / ピッチ / 速度）</li>
-        <li>SE レイヤーと Voice レイヤーを分けて同時運用</li>
         <li>アプリごとに音声マップを切り替え — エディタでは静かに、ゲームでは派手に</li>
-        <li><code style="font-family:var(--mono);font-size:12.5px;color:var(--accent-pale)">.otopack</code> で音素材を追加、スキャンして音声マップを自動生成</li>
-        <li>プリセットは音ファイルごと zip でエクスポート / インポート</li>
+        <li>公式パック（<code style="font-family:var(--mono);font-size:12.5px;color:var(--accent-pale)">.otopack</code>）で音を追加。署名入りで、アプリが公式の物かを確かめます</li>
       </ul>
     </div>
     <div class="sound-visual reveal">
@@ -598,24 +597,17 @@
         </div>
       </div>
       <div class="layer-card">
-        <span class="layer-tag tag-voice">VOICE</span>
-        <div>
-          <div class="lc-title">ボイスレイヤー</div>
-          <div class="lc-desc">特定のキーやショートカットにボイスを重ねる。SE とは独立して管理</div>
-        </div>
-      </div>
-      <div class="layer-card">
         <span class="layer-tag tag-pack">.otopack</span>
         <div>
-          <div class="lc-title">サウンドパック</div>
-          <div class="lc-desc">インストールで音素材を一括追加。音声は端末固有キーで暗号化保存</div>
+          <div class="lc-title">公式パック</div>
+          <div class="lc-desc">音をまとめて追加。入れた音は暗号化して置き、ファイル単体では取り出せません</div>
         </div>
       </div>
       <div class="layer-card">
-        <span class="layer-tag tag-pack">.otouipack</span>
+        <span class="layer-tag tag-pack">THEME</span>
         <div>
-          <div class="lc-title">UI テーマパック</div>
-          <div class="lc-desc">HUD の色・レイアウト・アニメーション・波形表示を丸ごと着せ替え</div>
+          <div class="lc-title">テーマ</div>
+          <div class="lc-desc">HUD の見た目の一式。組み込みテーマ3種から選べ、テーマのファイルも取り込めます</div>
         </div>
       </div>
     </div>
@@ -631,15 +623,14 @@
       <p class="sec-lead">多機能なのに散らからない。必要なものだけを画面に出す設計です。</p>
     </div>
     <div class="feat-grid">
-      <div class="feat reveal"><div class="feat-icon">⌨️</div><div><h3>キー履歴表示 × 3スタイル</h3><p>キーキャップ / フラット / バッジから選択。履歴のフェード、修飾キーのバー表示、「ショートカットだけ表示」モードも。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">🖱️</div><div><h3>マウスも、ペンも</h3><p>L/M/R ボタン・座標・軌跡・スクロール強調。クリックはリップル / フラッシュ / アイコンで演出。筆圧・傾きのペン入力表示にも対応。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">📌</div><div><h3>賢い表示位置</h3><p>画面固定、マウスのいるモニターへ追従、特定ウィンドウやアクティブウィンドウに追従。マウスと重なったら自動で避ける dodge 機能付き。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">🗂️</div><div><h3>アプリ別ショートカット</h3><p>exe 名やウィンドウタイトルでアプリを検出し、そのアプリ用のショートカットラベルを表示。キー定義（.otokeydef）ベースで管理。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">📋</div><div><h3>チートシート表示</h3><p>ショートカット一覧をカテゴリ別に画面へ。修飾キーを押した時だけフィルタ表示、固定位置 or マウス周辺など柔軟に配置。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">🎨</div><div><h3>徹底的にカスタム</h3><p>フォント・サイズ・HUD スケール・色・不透明度。さらに .otouipack テーマで見た目を丸ごと切り替え。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">💾</div><div><h3>ポータブル設計</h3><p>設定もデータも exe と同じフォルダに保存。USB に入れて持ち運べて、バックアップはフォルダコピーで完了。復元機能も内蔵。</p></div></div>
+      <div class="feat reveal"><div class="feat-icon">⌨️</div><div><h3>キー履歴表示 × 5つの形</h3><p>キーの札の形を、バッジ / キーキャップ / ピル / ゴースト / チップから選択。履歴のフェード、修飾キーのバー表示、「ショートカットだけ表示」モードも。</p></div></div>
+      <div class="feat reveal"><div class="feat-icon">🖱️</div><div><h3>マウスの動きも</h3><p>L/M/R ボタン・座標・軌跡・スクロール強調。クリックはリップル / フラッシュ / アイコンで演出。</p></div></div>
+      <div class="feat reveal"><div class="feat-icon">📌</div><div><h3>賢い表示位置</h3><p>画面固定、マウスのいるモニターへ追従、特定ウィンドウやアクティブウィンドウに追従。マウスが近づいたら反対側へよける機能付き。</p></div></div>
+      <div class="feat reveal"><div class="feat-icon">🗂️</div><div><h3>アプリ別ショートカット</h3><p>登録したアプリを実行ファイルの名前で見分けて、そのアプリ用のショートカットラベルと音に切り替え。</p></div></div>
+      <div class="feat reveal"><div class="feat-icon">🎨</div><div><h3>徹底的にカスタム</h3><p>フォント・サイズ・HUD スケール・色・不透明度。組み込みテーマ3種で見た目を丸ごと切り替え。</p></div></div>
+      <div class="feat reveal"><div class="feat-icon">💾</div><div><h3>ポータブル設計</h3><p>設定と入れたパックは、解凍したフォルダの中の OtoHUDData に保存。バックアップや引っ越しはフォルダのコピーで済みます。</p></div></div>
       <div class="feat reveal"><div class="feat-icon">🔕</div><div><h3>邪魔しない常駐</h3><p>システムトレイに静かに常駐。表示のオンオフはトレイメニューから一発。二重起動しても既存ウィンドウが前面に出るだけ。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">🔐</div><div><h3>素材を守る暗号化</h3><p>.otopack でインストールした音声は端末固有キーで暗号化して保存。配布素材の権利にも配慮した設計です。</p></div></div>
+      <div class="feat reveal"><div class="feat-icon">🔐</div><div><h3>素材を守る暗号化</h3><p>入れたパックの音は暗号化して置き、ファイル単体では取り出して鳴らせません。公式パックは署名で本物かを確かめます。</p></div></div>
     </div>
   </div>
 </section>
@@ -656,7 +647,7 @@
       <div class="step reveal">
         <div class="step-num">1</div>
         <h3>zip をダウンロード</h3>
-        <p>GitHub Releases から <code>OtoHUD-portable.zip</code> を入手して、好きなフォルダに解凍。</p>
+        <p>GitHub Releases から <code>OtoHUD-v&lt;バージョン&gt;-portable-x64.zip</code> を入手して、好きなフォルダに解凍。</p>
       </div>
       <div class="step reveal">
         <div class="step-num">2</div>
@@ -676,10 +667,27 @@
 <section style="padding-top:0">
   <div class="container">
     <div class="trust-grid">
-      <div class="trust reveal"><div class="t-icon">🧳</div><h3>完全ポータブル</h3><p>レジストリ不使用。データは全部 exe の隣。PC を替えてもフォルダコピーで引っ越し完了。</p></div>
-      <div class="trust reveal"><div class="t-icon">🪶</div><h3>軽量ネイティブ</h3><p>Rust + Tauri 製のネイティブアプリ。常駐していることを忘れる軽さを目指しています。</p></div>
+      <div class="trust reveal"><div class="t-icon">🧳</div><h3>ポータブル</h3><p>インストール不要。設定とパックは解凍したフォルダの中に入り、PC を替えてもフォルダコピーで引っ越せます。</p></div>
+      <div class="trust reveal"><div class="t-icon">🪶</div><h3>軽く常駐</h3><p>システムトレイに常駐。常駐していることを忘れる軽さを目指しています。</p></div>
       <div class="trust reveal"><div class="t-icon">🖥️</div><h3>Windows 10 / 11</h3><p>Windows 10 1803 以降と Windows 11 に対応。WebView2（標準搭載）だけで動きます。</p></div>
-      <div class="trust reveal"><div class="t-icon">↩️</div><h3>バックアップ / 復元</h3><p>設定とデータのバックアップ・復元機能を内蔵。凝った設定も失いません。</p></div>
+      <div class="trust reveal"><div class="t-icon">🔒</div><h3>入力は残さない・送らない</h3><p>押したキーは HUD と音に使うだけ。保存も送信もしません。通信は公式パックの一覧を読むときだけ。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing" style="padding-top:0">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Pricing</span>
+      <h2 class="sec-title">本体は無料。公式パックは買い切り。</h2>
+      <p class="sec-lead">お金を払わないと使えない機能はありません。月額の使い放題もありません。</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust reveal"><div class="t-icon">🆓</div><h3>アプリ本体</h3><p>無料。全部の機能が使えます。収益化している配信・動画でも使えます。</p></div>
+      <div class="trust reveal"><div class="t-icon">🎵</div><h3>公式パック</h3><p>無料の物と有料の物があります。アプリの「公式ストア」のタブに並びます。</p></div>
+      <div class="trust reveal"><div class="t-icon">🛒</div><h3>有料の公式パック</h3><p>買い切りです。まだ売り出していません。売り出したら「公式ストア」に並びます。</p></div>
+      <div class="trust reveal"><div class="t-icon">ℹ️</div><h3>All-Access について</h3><p>animtools のほかのアプリの月額「All-Access」に、OtoHUD の公式パックは含まれません。</p></div>
     </div>
   </div>
 </section>
@@ -694,7 +702,7 @@
     <div class="faq reveal">
       <details>
         <summary>インストールは必要ですか？</summary>
-        <div class="faq-body">不要です。zip を解凍して <code style="font-family:var(--mono)">otohud.exe</code> を起動するだけ。設定やデータもすべて exe と同じフォルダに保存されるポータブル設計なので、アンインストールもフォルダ削除だけで完了します。</div>
+        <div class="faq-body">不要です。zip を解凍して <code style="font-family:var(--mono)">otohud.exe</code> を起動するだけ。設定と入れたパックは解凍したフォルダの中に保存されます。消し方は<a href="../USER_GUIDE.md#9-データの置き場と消し方">使い方の「データの置き場と消し方」</a>にあります。</div>
       </details>
       <details>
         <summary>配信ソフト（OBS など）でどう映せばいいですか？</summary>
@@ -710,7 +718,15 @@
       </details>
       <details>
         <summary>音は自分で用意したものを使えますか？</summary>
-        <div class="faq-body">使えます。音ファイルを個別に追加できるほか、<code style="font-family:var(--mono)">.otopack</code> 形式のサウンドパックをインストールして一括追加も可能。パックをスキャンして音声マップを自動生成する機能もあります。作った設定は音ファイルごと zip でエクスポートして共有できます。</div>
+        <div class="faq-body">使えます。キーごとに音のファイルを選べるほか、<code style="font-family:var(--mono)">.otopack</code> 形式のパックを追加して、まとめて音を入れ替えられます。</div>
+      </details>
+      <details>
+        <summary>お金はかかりますか？</summary>
+        <div class="faq-body">アプリ本体は無料です。お金がかかるのは有料の公式パックだけで、売り方は買い切りです。月額の使い放題はありません。有料の公式パックはまだ売り出していません。animtools のほかのアプリの月額「All-Access」に、OtoHUD の公式パックは含まれません。</div>
+      </details>
+      <details>
+        <summary>押したキーは保存・送信されますか？</summary>
+        <div class="faq-body">されません。押したキーやマウスの動きは、HUD に出すのと音を鳴らすのに使うだけです。アプリがネットワークに出るのは、公式パックの一覧とその画像を読むときだけです。</div>
       </details>
       <details>
         <summary>動作環境を教えてください</summary>
@@ -735,7 +751,7 @@
 <footer>
   <div class="container">
     <p><strong style="color:var(--heading)">OtoHUD</strong> — 入力を見える化し、音で聴かせる入力HUDオーバーレイ</p>
-    <p style="margin-top:8px">© 2026 OtoHUD Project. OtoHUD はプロプライエタリソフトウェアです。利用条件は LICENSE をご確認ください。</p>
+    <p style="margin-top:8px">© 2026 animtools (Shinosuke). OtoHUD はオープンソースではありません。利用条件は <a href="../LICENSE">LICENSE</a> をご確認ください。</p>
   </div>
 </footer>
 
