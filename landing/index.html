@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>OtoHUD — 打鍵が、見える。鳴る。伝わる。</title>
-<meta name="description" content="OtoHUD は入力（キー・マウス）を見える化するオーバーレイHUDと、入力に同期した音を組み合わせた Windows 向けアプリ。配信・収録・解説動画・プレゼンで「いま何を操作したか」が一瞬で伝わる。インストール不要のポータブル版。" />
+<meta name="description" content="OtoHUD は、キーボードとマウスの入力を画面に HUD として出し、入力に合わせて音を鳴らす Windows 向けのアプリです。配信・収録・解説動画・発表で「いま何を操作したか」がすぐに伝わります。インストール不要のポータブル版で、本体は無料です。" />
 <meta property="og:title" content="OtoHUD — 打鍵が、見える。鳴る。伝わる。" />
-<meta property="og:description" content="入力を見える化するHUD × 入力に同期した音。配信・解説動画・プレゼンが変わる、Windows向け入力オーバーレイ。" />
+<meta property="og:description" content="入力を見える化する HUD と、入力に合わせて鳴る音。配信・解説動画・発表で操作が伝わる、Windows 向けのアプリです。本体は無料です。" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://animtools.github.io/OtoHUD/landing/" />
 <meta property="og:image" content="https://animtools.github.io/OtoHUD/landing/ogp.jpg" />
@@ -14,30 +14,41 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://animtools.github.io/OtoHUD/landing/ogp.jpg" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="icon" href="img/icon.webp" type="image/webp" />
 <style>
+  /* 配色はアプリのイメージカラー「Palette」×「Sky」（アプリの src/index.css の [data-base="palette"] と [data-accent="sky"] の写し） */
   :root {
-    --canvas: #0b1020;
-    --canvas-deep: #070b16;
-    --panel: #131a2e;
-    --surface: #1c2540;
-    --border: rgba(148, 163, 184, 0.16);
-    --border-strong: rgba(148, 163, 184, 0.30);
-    --heading: #f3f4f6;
-    --body: #cbd5e1;
-    --muted: #94a3b8;
-    --accent: #2563eb;
-    --accent-hi: #3b82f6;
-    --accent-fg: #60a5fa;
-    --accent-pale: #93c5fd;
-    --secondary: #f59e0b;
-    --secondary-hi: #fbbf24;
-    --success: #34d399;
-    --radius: 14px;
-    --font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
-    --mono: "JetBrains Mono", "Consolas", monospace;
+    --canvas: #f2f8f8;
+    --titlebar: #e8f2f4;
+    --panel: #ffffff;
+    --surface: #e5eef2;
+    --control: #c8d0d8;
+    --heading: #1a1f26;
+    --body: #252b33;
+    --label: #374151;
+    --muted: #6b7280;
+    --subtle: #9ca3af;
+    --border: #c8d0d8;
+    --border-strong: #a8b0b8;
+    --accent: #5cc6eb;
+    --accent-hi: #7dd4f5;
+    --accent-lo: #3bb5e0;
+    --accent-fg: #2ba3d4;
+    --accent-pale: #0e7ba8;
+    --accent-dim: #0e4d66;
+    --secondary: #fbb26d;
+    --secondary-hi: #fcc89a;
+    --secondary-lo: #e09b5c;
+    --danger: #cf222e;
+    --radius: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-window: 0 8px 32px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.1);
+    --font: "Segoe UI", "Yu Gothic UI", "Meiryo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+    --mono: Consolas, "Noto Sans", monospace;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -46,428 +57,328 @@
     background: var(--canvas);
     color: var(--body);
     line-height: 1.8;
+    font-size: 16px;
     overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
   }
-  ::selection { background: rgba(59, 130, 246, 0.4); }
-
+  img, video { max-width: 100%; display: block; }
+  a { color: var(--accent-dim); }
+  ::selection { background: rgba(92, 198, 235, 0.35); }
   .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  code {
+    font-family: var(--mono); font-size: 0.9em;
+    background: var(--surface); color: var(--accent-dim);
+    padding: 1px 7px; border-radius: var(--radius);
+    overflow-wrap: anywhere;
+  }
 
-  /* ---------- Header ---------- */
+  /* ---------- 上の帯（設定の窓の題の帯と同じ色） ---------- */
   header {
     position: sticky; top: 0; z-index: 100;
-    backdrop-filter: blur(14px);
-    background: rgba(7, 11, 22, 0.75);
+    background: rgba(232, 242, 244, 0.94);
     border-bottom: 1px solid var(--border);
   }
-  .nav {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 64px;
-  }
-  .logo {
-    display: flex; align-items: center; gap: 10px;
-    font-weight: 900; font-size: 20px; color: var(--heading);
-    text-decoration: none; letter-spacing: 0.02em;
-  }
-  .logo-mark {
-    width: 30px; height: 30px; border-radius: 8px;
-    background: linear-gradient(135deg, var(--accent-hi), #7c3aed);
-    display: grid; place-items: center;
-    font-family: var(--mono); font-size: 14px; color: #fff;
-    box-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
-  }
-  .nav-links { display: flex; gap: 26px; align-items: center; }
-  .nav-links a {
-    color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
-    transition: color .2s;
-  }
-  .nav-links a:hover { color: var(--heading); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+  .logo img.mark { width: 32px; height: auto; }
+  .logo img.type { width: 112px; height: auto; }
+  .nav-links { display: flex; gap: 22px; align-items: center; }
+  .nav-links a:not(.btn) { color: var(--label); text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .nav-links a:not(.btn):hover { color: var(--accent-dim); }
+
   .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 22px; border-radius: 999px;
-    font-weight: 700; font-size: 15px; text-decoration: none;
-    transition: transform .15s, box-shadow .2s, background .2s;
-    cursor: pointer; border: none; font-family: var(--font);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 20px; border-radius: var(--radius-md);
+    font-weight: 700; font-size: 15px; text-decoration: none; line-height: 1.4;
+    cursor: pointer; border: 1px solid transparent; font-family: var(--font);
+    transition: filter .15s, background .15s, border-color .15s;
+    white-space: nowrap;
   }
+  /* 地はアプリの主ボタンと同じ、アクセントの斜めのグラデーション。字は読みやすさのために濃い紺（アプリは白） */
   .btn-primary {
-    background: linear-gradient(135deg, var(--accent-hi), var(--accent));
-    color: #fff;
-    box-shadow: 0 4px 24px rgba(37, 99, 235, 0.45);
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(37, 99, 235, 0.6); }
-  .btn-ghost {
-    background: transparent; color: var(--body);
-    border: 1px solid var(--border-strong);
-  }
-  .btn-ghost:hover { background: rgba(148, 163, 184, 0.08); transform: translateY(-2px); }
-  .btn-lg { padding: 15px 34px; font-size: 17px; }
-
-  /* ---------- Hero ---------- */
-  .hero {
-    position: relative;
-    padding: 90px 0 70px;
-    text-align: center;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: "";
-    position: absolute; inset: -40% -20% auto;
-    height: 130%;
-    background:
-      radial-gradient(ellipse 60% 45% at 50% 0%, rgba(37, 99, 235, 0.22), transparent 70%),
-      radial-gradient(ellipse 35% 30% at 78% 18%, rgba(124, 58, 237, 0.14), transparent 70%),
-      radial-gradient(ellipse 30% 25% at 20% 25%, rgba(245, 158, 11, 0.08), transparent 70%);
-    pointer-events: none;
-  }
-  .hero > * { position: relative; }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 16px; border-radius: 999px;
-    background: rgba(59, 130, 246, 0.12);
-    border: 1px solid rgba(59, 130, 246, 0.35);
-    color: var(--accent-pale); font-size: 13px; font-weight: 700;
-    margin-bottom: 28px; letter-spacing: 0.03em;
-  }
-  .hero h1 {
-    font-size: clamp(38px, 7vw, 68px);
-    font-weight: 900; color: var(--heading);
-    line-height: 1.25; letter-spacing: 0.01em;
-    margin-bottom: 22px;
-  }
-  .hero h1 .grad {
-    background: linear-gradient(120deg, var(--accent-fg), #a78bfa 55%, var(--secondary-hi));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .hero-sub {
-    font-size: clamp(15px, 2.4vw, 19px);
-    color: var(--muted); max-width: 640px; margin: 0 auto 40px;
-  }
-  .hero-sub strong { color: var(--body); font-weight: 700; }
-  .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
-  .hero-note { font-size: 12.5px; color: var(--muted); opacity: .8; }
-
-  /* ---------- Hero HUD mock ---------- */
-  .hud-stage {
-    margin: 64px auto 0;
-    max-width: 780px;
-    border-radius: 18px;
-    border: 1px solid var(--border);
-    background:
-      linear-gradient(180deg, rgba(19, 26, 46, 0.9), rgba(11, 16, 32, 0.95)),
-      repeating-linear-gradient(0deg, transparent 0 39px, rgba(148,163,184,.05) 39px 40px),
-      repeating-linear-gradient(90deg, transparent 0 39px, rgba(148,163,184,.05) 39px 40px);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-    padding: 26px 28px 34px;
-    position: relative;
-  }
-  .hud-stage-bar {
-    display: flex; align-items: center; gap: 8px; margin-bottom: 26px;
-    font-size: 12px; color: var(--muted); font-family: var(--mono);
-  }
-  .dot { width: 11px; height: 11px; border-radius: 50%; }
-  .hud-live {
-    margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
-    color: #f87171; font-weight: 700;
-  }
-  .hud-live::before {
-    content: ""; width: 8px; height: 8px; border-radius: 50%;
-    background: #ef4444; animation: blink 1.4s infinite;
-  }
-  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
-
-  .hud-row {
-    display: flex; align-items: center; justify-content: center;
-    gap: 12px; min-height: 96px; flex-wrap: wrap;
-  }
-  .keycap {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 58px; height: 58px; padding: 0 16px;
-    border-radius: 10px;
-    background: linear-gradient(180deg, #2a3550, #1a2338);
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    border-bottom: 4px solid rgba(96, 165, 250, 0.55);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,.08);
-    font-family: var(--mono); font-weight: 700; font-size: 20px;
     color: var(--heading);
-    animation: keypop .28s cubic-bezier(.2, 1.6, .4, 1);
+    background-color: var(--accent);
+    background-image: linear-gradient(135deg, var(--accent-lo) 0%, var(--accent) 40%, var(--accent-hi) 100%);
+    box-shadow: 0 2px 6px rgba(59, 181, 224, 0.35);
   }
-  .keycap.small { min-width: 46px; height: 46px; font-size: 15px; }
-  .plus { color: var(--muted); font-size: 20px; font-weight: 700; }
-  @keyframes keypop {
-    0% { transform: translateY(14px) scale(.85); opacity: 0; }
-    100% { transform: translateY(0) scale(1); opacity: 1; }
-  }
-  .hud-label {
-    margin-top: 20px; text-align: center;
-    font-size: 16px; font-weight: 700; color: var(--secondary-hi);
-    min-height: 28px;
-    text-shadow: 0 0 24px rgba(245, 158, 11, 0.4);
-    transition: opacity .3s;
-  }
-  .sound-wave {
-    position: absolute; right: 26px; bottom: 22px;
-    display: flex; gap: 3px; align-items: flex-end; height: 22px;
-  }
-  .sound-wave span {
-    width: 4px; border-radius: 2px;
-    background: linear-gradient(180deg, var(--accent-fg), var(--accent));
-    animation: wave 1s ease-in-out infinite;
-  }
-  .sound-wave span:nth-child(1) { animation-delay: 0s; }
-  .sound-wave span:nth-child(2) { animation-delay: .15s; }
-  .sound-wave span:nth-child(3) { animation-delay: .3s; }
-  .sound-wave span:nth-child(4) { animation-delay: .45s; }
-  .sound-wave span:nth-child(5) { animation-delay: .6s; }
-  @keyframes wave { 0%,100% { height: 6px; } 50% { height: 22px; } }
+  .btn-primary:hover { filter: brightness(1.05) saturate(1.1); }
+  .btn-ghost { background: var(--panel); color: var(--label); border-color: var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent-dim); }
+  .btn-lg { padding: 13px 28px; font-size: 17px; }
 
-  /* ---------- Sections ---------- */
-  section { padding: 96px 0; }
-  .sec-head { text-align: center; margin-bottom: 56px; }
-  .sec-eyebrow {
-    display: inline-block; font-size: 13px; font-weight: 700;
-    color: var(--accent-fg); letter-spacing: 0.16em;
-    margin-bottom: 14px; text-transform: uppercase;
+  /* ---------- いちばん上 ---------- */
+  .hero { position: relative; padding: 64px 0 56px; overflow: hidden; }
+  .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+  .hero::before { width: 620px; height: 620px; right: -160px; top: -200px; background: radial-gradient(circle, rgba(92, 198, 235, 0.32), rgba(92, 198, 235, 0) 68%); }
+  .hero::after { width: 420px; height: 420px; right: 220px; bottom: -220px; background: radial-gradient(circle, rgba(251, 178, 109, 0.3), rgba(251, 178, 109, 0) 68%); }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 32px; align-items: center; }
+  .hero-badge {
+    display: inline-block; padding: 4px 14px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--accent);
+    color: var(--accent-dim); font-size: 13px; font-weight: 700; margin-bottom: 20px;
   }
-  .sec-title {
-    font-size: clamp(26px, 4.4vw, 40px); font-weight: 900;
-    color: var(--heading); line-height: 1.4; margin-bottom: 16px;
+  .hero h1 { font-size: clamp(34px, 5.6vw, 58px); font-weight: 800; color: var(--heading); line-height: 1.3; margin-bottom: 20px; }
+  /* 色の付いた語は、字を濃いままにして、下に色の線を敷く（明暗の比のため） */
+  .mark-sky { background: linear-gradient(transparent 68%, rgba(92, 198, 235, 0.6) 68%); }
+  .mark-orange { background: linear-gradient(transparent 68%, rgba(251, 178, 109, 0.7) 68%); }
+  .hero-sub { font-size: clamp(15px, 1.9vw, 18px); color: var(--label); max-width: 600px; margin-bottom: 30px; }
+  .hero-sub strong { color: var(--heading); }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+  .note { font-size: 13px; color: var(--label); }
+  .note.center { text-align: center; margin-top: 22px; }
+  .video-note { font-size: 13px; color: var(--label); margin-top: 8px; }
+  .hero-mascot { position: relative; justify-self: center; }
+  .hero-mascot img { width: min(340px, 100%); height: auto; filter: drop-shadow(0 14px 22px rgba(14, 77, 102, 0.18)); }
+  .hero-mascot .bubble {
+    position: absolute; left: -36px; top: 4px;
+    background: var(--panel); border: 2px solid var(--secondary); color: var(--heading);
+    font-weight: 700; font-size: 14px; line-height: 1.5; padding: 8px 14px; border-radius: 16px 16px 4px 16px;
+    box-shadow: var(--shadow-lg);
   }
-  .sec-lead { color: var(--muted); max-width: 620px; margin: 0 auto; font-size: 15.5px; }
 
-  /* ---------- Demo ---------- */
-  .demo-sec { background: linear-gradient(180deg, transparent, rgba(37, 99, 235, 0.05) 30%, transparent); }
-  .demo-box {
-    max-width: 860px; margin: 0 auto;
-    border-radius: 20px;
-    border: 1px solid rgba(59, 130, 246, 0.35);
-    background: linear-gradient(180deg, rgba(19, 26, 46, 0.95), rgba(11, 16, 32, 0.98));
-    box-shadow: 0 0 0 1px rgba(59,130,246,.08), 0 30px 90px rgba(0,0,0,.55), 0 0 60px rgba(37, 99, 235, 0.12);
-    padding: 40px 32px;
-    text-align: center;
-    outline: none;
-    cursor: pointer;
-    transition: border-color .3s, box-shadow .3s;
+  /* ---------- 節 ---------- */
+  section { padding: 76px 0; position: relative; overflow: hidden; }
+  section.alt { background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .sec-head { text-align: center; margin-bottom: 44px; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; color: var(--accent-dim); letter-spacing: 0.12em; margin-bottom: 10px; }
+  .sec-title { font-size: clamp(24px, 3.6vw, 36px); font-weight: 800; color: var(--heading); line-height: 1.45; margin-bottom: 12px; }
+  .sec-lead { color: var(--label); max-width: 660px; margin: 0 auto; font-size: 15.5px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  section.alt .card { background: var(--canvas); }
+  .watermark {
+    position: absolute; right: -40px; bottom: -30px; width: 460px; height: 358px; pointer-events: none;
+    background: var(--accent); opacity: 0.22;
+    -webkit-mask: url("img/otochan.svg") no-repeat center / contain; mask: url("img/otochan.svg") no-repeat center / contain;
   }
-  .demo-box.armed { cursor: default; border-color: rgba(59, 130, 246, 0.6); }
-  .demo-hint { font-size: 18px; font-weight: 700; color: var(--heading); margin-bottom: 8px; }
-  .demo-hint .kbd-icon { font-size: 26px; margin-right: 6px; }
-  .demo-subhint { font-size: 13px; color: var(--muted); margin-bottom: 26px; }
-  .demo-hud {
-    min-height: 110px;
-    display: flex; align-items: center; justify-content: center;
-    gap: 10px; flex-wrap: wrap;
-    margin-bottom: 26px;
-  }
-  .demo-hud .keycap { transition: opacity .6s; }
-  .demo-hud .keycap.fading { opacity: 0; }
-  .demo-placeholder { color: var(--muted); opacity: .5; font-size: 15px; }
-  .demo-controls {
-    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
-    border-top: 1px solid var(--border); padding-top: 24px;
-  }
-  .chip {
-    padding: 8px 18px; border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: transparent; color: var(--muted);
-    font-size: 13.5px; font-weight: 700; font-family: var(--font);
-    cursor: pointer; transition: all .2s;
-  }
-  .chip:hover { color: var(--heading); border-color: var(--accent-fg); }
-  .chip.active {
-    background: rgba(59, 130, 246, 0.18); color: var(--accent-pale);
-    border-color: var(--accent-hi);
-  }
-  .demo-caption { text-align: center; margin-top: 22px; font-size: 13.5px; color: var(--muted); }
-  .demo-caption strong { color: var(--secondary-hi); }
+  section > .container { position: relative; z-index: 1; }
 
-  /* ---------- Personas ---------- */
-  .persona-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-  }
-  .persona {
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background: linear-gradient(160deg, var(--panel), rgba(19, 26, 46, 0.5));
-    padding: 30px 26px;
-    transition: transform .25s, border-color .25s, box-shadow .25s;
-    position: relative; overflow: hidden;
-  }
-  .persona::before {
-    content: ""; position: absolute; inset: 0 0 auto; height: 3px;
-    background: linear-gradient(90deg, var(--pc, var(--accent-hi)), transparent);
-    opacity: .8;
-  }
-  .persona:hover {
-    transform: translateY(-6px);
-    border-color: var(--border-strong);
-    box-shadow: 0 20px 50px rgba(0,0,0,.4);
-  }
-  .persona-emoji { font-size: 34px; margin-bottom: 14px; display: block; }
-  .persona-who { font-size: 12.5px; font-weight: 700; color: var(--pc, var(--accent-fg)); letter-spacing: .08em; margin-bottom: 8px; }
-  .persona h3 { font-size: 19px; font-weight: 900; color: var(--heading); line-height: 1.5; margin-bottom: 12px; }
-  .persona p { font-size: 14px; color: var(--muted); }
-  .persona p strong { color: var(--body); }
-
-  /* ---------- Features ---------- */
-  .feat-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 18px;
-  }
-  .feat {
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background: var(--panel);
-    padding: 26px 24px;
-    display: flex; gap: 16px; align-items: flex-start;
-    transition: border-color .25s, background .25s;
-  }
-  .feat:hover { border-color: rgba(59, 130, 246, 0.5); background: #16203a; }
-  .feat-icon {
-    flex-shrink: 0;
-    width: 44px; height: 44px; border-radius: 11px;
-    display: grid; place-items: center; font-size: 21px;
-    background: rgba(59, 130, 246, 0.14);
-    border: 1px solid rgba(59, 130, 246, 0.3);
-  }
-  .feat h3 { font-size: 16px; font-weight: 700; color: var(--heading); margin-bottom: 6px; }
-  .feat p { font-size: 13.5px; color: var(--muted); }
-
-  /* ---------- Sound highlight ---------- */
-  .sound-sec {
-    background:
-      radial-gradient(ellipse 55% 60% at 50% 50%, rgba(245, 158, 11, 0.07), transparent 70%);
-  }
-  .split {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
-  }
-  @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
-  .split h2 { font-size: clamp(24px, 3.6vw, 34px); font-weight: 900; color: var(--heading); line-height: 1.45; margin-bottom: 18px; }
-  .split h2 .amber { color: var(--secondary-hi); }
-  .split p { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
-  .split p strong { color: var(--body); }
-  .check-list { list-style: none; margin-top: 20px; }
-  .check-list li {
-    padding-left: 30px; position: relative; margin-bottom: 12px;
-    font-size: 14.5px; color: var(--body);
-  }
+  /* ---------- 動画の枠 ---------- */
+  .video-frame { position: relative; aspect-ratio: 16 / 9; background: #10151c; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); }
+  .video-frame video { width: 100%; height: 100%; object-fit: contain; background: #10151c; }
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 36px; align-items: center; }
+  .intro-grid .video-frame { box-shadow: var(--shadow-xl); border-radius: var(--radius-xl); }
+  .intro-text h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: var(--heading); line-height: 1.5; margin-bottom: 14px; }
+  .intro-text p { color: var(--label); font-size: 15px; margin-bottom: 12px; }
+  .check-list { list-style: none; margin-top: 14px; }
+  .check-list li { padding-left: 28px; position: relative; margin-bottom: 10px; font-size: 14.5px; color: var(--body); }
   .check-list li::before {
-    content: "✓"; position: absolute; left: 0;
-    color: var(--success); font-weight: 900;
-  }
-  .sound-visual {
-    border-radius: 20px;
-    border: 1px solid var(--border);
-    background: linear-gradient(160deg, #1a2338, #0e1424);
-    padding: 34px 30px;
-    box-shadow: 0 24px 70px rgba(0,0,0,.45);
-  }
-  .layer-card {
-    display: flex; align-items: center; gap: 14px;
-    border-radius: 12px; border: 1px solid var(--border);
-    background: rgba(11, 16, 32, 0.7);
-    padding: 16px 18px; margin-bottom: 14px;
-  }
-  .layer-card:last-child { margin-bottom: 0; }
-  .layer-tag {
-    font-family: var(--mono); font-size: 11px; font-weight: 700;
-    padding: 4px 10px; border-radius: 6px; flex-shrink: 0;
-  }
-  .tag-se { background: rgba(59, 130, 246, 0.18); color: var(--accent-pale); border: 1px solid rgba(59,130,246,.4); }
-  .tag-voice { background: rgba(245, 158, 11, 0.16); color: var(--secondary-hi); border: 1px solid rgba(245,158,11,.4); }
-  .tag-pack { background: rgba(52, 211, 153, 0.14); color: var(--success); border: 1px solid rgba(52,211,153,.35); }
-  .layer-card .lc-title { font-size: 14px; font-weight: 700; color: var(--heading); }
-  .layer-card .lc-desc { font-size: 12px; color: var(--muted); }
-
-  /* ---------- Steps ---------- */
-  .steps {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px; counter-reset: step;
-  }
-  .step {
-    border-radius: var(--radius); border: 1px solid var(--border);
-    background: var(--panel); padding: 34px 28px; text-align: center;
-    position: relative;
-  }
-  .step-num {
-    width: 52px; height: 52px; border-radius: 50%;
-    margin: 0 auto 18px;
-    display: grid; place-items: center;
-    font-family: var(--mono); font-size: 22px; font-weight: 700; color: #fff;
-    background: linear-gradient(135deg, var(--accent-hi), #7c3aed);
-    box-shadow: 0 0 24px rgba(59, 130, 246, 0.4);
-  }
-  .step h3 { font-size: 17px; font-weight: 700; color: var(--heading); margin-bottom: 10px; }
-  .step p { font-size: 13.5px; color: var(--muted); }
-  .step p code {
-    font-family: var(--mono); font-size: 12px;
-    background: rgba(148,163,184,.12); padding: 2px 8px; border-radius: 6px;
-    color: var(--accent-pale);
+    content: ""; position: absolute; left: 4px; top: 0.55em; width: 12px; height: 7px;
+    border-left: 3px solid var(--accent-lo); border-bottom: 3px solid var(--accent-lo); transform: rotate(-45deg);
   }
 
-  /* ---------- Trust ---------- */
-  .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-  .trust {
-    border-radius: var(--radius); border: 1px solid var(--border);
-    background: rgba(19, 26, 46, 0.6); padding: 26px 22px; text-align: center;
-  }
-  .trust .t-icon { font-size: 30px; margin-bottom: 12px; }
-  .trust h3 { font-size: 15.5px; font-weight: 700; color: var(--heading); margin-bottom: 8px; }
-  .trust p { font-size: 13px; color: var(--muted); }
-
-  /* ---------- FAQ ---------- */
-  .faq { max-width: 760px; margin: 0 auto; }
-  details {
-    border: 1px solid var(--border); border-radius: 12px;
-    background: var(--panel); margin-bottom: 12px;
-    overflow: hidden;
-  }
-  summary {
-    padding: 20px 24px; cursor: pointer;
-    font-weight: 700; color: var(--heading); font-size: 15.5px;
-    list-style: none; position: relative;
-    transition: background .2s;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary::after {
-    content: "+"; position: absolute; right: 24px; top: 50%;
-    transform: translateY(-50%);
-    color: var(--accent-fg); font-size: 22px; font-weight: 400;
-    transition: transform .25s;
-  }
-  details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
-  summary:hover { background: rgba(59, 130, 246, 0.06); }
-  .faq-body { padding: 0 24px 22px; font-size: 14px; color: var(--muted); }
-
-  /* ---------- Final CTA ---------- */
-  .final-cta {
-    text-align: center;
-    padding: 110px 0 120px;
+  /* ---------- 体験デモ ---------- */
+  .demo-wrap { max-width: 900px; margin: 0 auto; }
+  .demo-window { border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border); background: var(--panel); box-shadow: var(--shadow-window); }
+  .demo-titlebar { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; background: var(--titlebar); border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--label); font-weight: 600; }
+  .demo-titlebar i { width: 10px; height: 10px; border-radius: 50%; background: var(--control); }
+  .demo-titlebar i:first-child { background: var(--secondary); }
+  .demo-titlebar i:nth-child(2) { background: var(--accent); }
+  .demo-stage {
+    position: relative; height: 400px; outline: none; cursor: pointer; overflow: hidden;
     background:
-      radial-gradient(ellipse 55% 65% at 50% 100%, rgba(37, 99, 235, 0.2), transparent 70%);
+      linear-gradient(180deg, rgba(242, 248, 248, 0.2), rgba(242, 248, 248, 0.9)),
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(200, 208, 216, 0.35) 31px 32px),
+      repeating-linear-gradient(90deg, transparent 0 31px, rgba(200, 208, 216, 0.35) 31px 32px),
+      var(--canvas);
   }
-  .final-cta h2 {
-    font-size: clamp(28px, 5vw, 46px); font-weight: 900; color: var(--heading);
-    line-height: 1.4; margin-bottom: 18px;
+  .demo-stage:focus-visible { box-shadow: inset 0 0 0 3px var(--accent); }
+  .demo-stage.armed { cursor: default; box-shadow: inset 0 0 0 2px var(--accent); }
+  .demo-stage.dark .hud { --hud-bg: #e5eef2; --hud-text: #252b33; --hud-border: #c8d0d8; }
+  .demo-fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  /* パックを選んだときに後ろに敷く表紙（宣伝の動画のパックの場面と同じ: ぼかして、暗くする） */
+  .demo-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .demo-cover { position: absolute; inset: -4%; background-size: cover; background-position: center; filter: blur(4px); opacity: 0; transition: opacity 0.4s ease; }
+  .demo-cover::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
+  .demo-cover.show { opacity: 1; }
+  .demo-trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  /* いま選んでいる音（左上。アイコン・名前・ひとこと） */
+  .demo-now { position: absolute; left: 24px; top: 22px; max-width: min(440px, 62%); display: flex; align-items: center; gap: 14px; pointer-events: none; opacity: 0; }
+  .demo-now.show { animation: demo-now-in 0.35s ease-out forwards; }
+  @keyframes demo-now-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .demo-now img { width: 64px; height: 64px; flex: none; object-fit: contain; border-radius: 14px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); }
+  .demo-now .t { font-size: 21px; font-weight: 800; color: var(--heading); line-height: 1.3; }
+  .demo-now .s { font-size: 13.5px; color: var(--label); line-height: 1.5; margin-top: 2px; }
+  .demo-stage.dark .demo-now .t, .demo-stage.dark .demo-now .s, .demo-stage.dark .demo-hint { color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.8); }
+  .demo-hint {
+    position: absolute; left: 24px; top: 112px; right: 24px; max-width: 420px;
+    font-size: 15.5px; font-weight: 700; color: var(--heading); line-height: 1.6; pointer-events: none;
   }
-  .final-cta p { color: var(--muted); margin-bottom: 40px; font-size: 16px; }
-
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 36px 0; text-align: center;
-    font-size: 13px; color: var(--muted);
-    background: var(--canvas-deep);
+  .demo-hint[hidden] { display: none; }
+  .demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 14px 16px; border-top: 1px solid var(--border); background: var(--panel); }
+  .demo-controls .lbl { font-size: 13px; font-weight: 700; color: var(--label); }
+  .chip {
+    padding: 6px 14px; border-radius: var(--radius-md); border: 1px solid var(--border);
+    background: var(--surface); color: var(--label); font-size: 13.5px; font-weight: 600; font-family: var(--font); cursor: pointer;
   }
-  footer a { color: var(--accent-fg); text-decoration: none; }
+  .chip:hover { border-color: var(--accent); }
+  .chip.active { background: #d2eefa; border-color: var(--accent); color: var(--accent-dim); box-shadow: inset 3px 0 0 var(--accent-lo); }
+  .demo-volume { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+  .demo-volume output { font-size: 12.5px; color: var(--label); font-family: var(--mono); min-width: 3.2em; text-align: right; }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none; width: 150px; height: 6px; border-radius: 9999px; cursor: pointer; outline: none;
+    background: linear-gradient(to right, var(--accent-lo), var(--accent) 35%, var(--accent-hi)) 0 0 / var(--range-percent, 20%) 100% no-repeat, var(--control);
+  }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 9999px; background: var(--accent-fg); border: 2px solid var(--panel); }
+  input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 9999px; background: var(--accent-fg); border: 2px solid var(--panel); }
+  input[type="range"]:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+  .demo-status { font-size: 12.5px; color: var(--label); min-height: 1.4em; padding: 0 16px 10px; background: var(--panel); }
+  .demo-caption { text-align: center; margin-top: 18px; font-size: 14px; color: var(--label); }
+  .demo-video { display: none; }
+  @media (hover: none) and (pointer: coarse) {
+    .demo-keyboard { display: none; }
+    .demo-video { display: block; }
+  }
+  html.no-keyboard .demo-keyboard { display: none; }
+  html.no-keyboard .demo-video { display: block; }
 
-  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity: 1; transform: none; }
+  /* ---------- HUD（アプリのオーバーレイを写した物。形と値はアプリの DOM から）。
+     色はアプリのデザインの設定で変わる: 後ろが明るいときは Dark×Sky、暗いとき（.demo-stage.dark）は Palette×Sky。
+     どちらも、アプリをその設定にして計算済みの値を写した（scripts/promo/landing-shots.mjs の hud-dump.json） ---------- */
+  .hud { --hud-bg: #374151; --hud-text: #e5e7eb; --hud-border: #4b5563; --hud-accent: #5cc6eb; position: absolute; right: 26px; bottom: 24px; transform: scale(1.4); transform-origin: right bottom; font-family: var(--mono); line-height: 1.5; pointer-events: none; }
+  .hud-surface { position: relative; padding: 8px 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .hud-history { position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 4px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .hud-badge {
+    display: flex; align-items: center; justify-content: center; white-space: nowrap;
+    padding: 4px 12px; border-radius: 6px; font-size: 14px;
+    background: var(--hud-bg); color: var(--hud-text); border: 1px solid var(--hud-border);
+  }
+  .hud-key { font-weight: 700; }
+  .hud-combo { opacity: 0.7; font-size: 14px; line-height: 20px; }
+  .hud-in { animation: hud-fade-in 0.15s ease-out forwards; }
+  .hud-out { animation: hud-fade-out 0.3s ease-in forwards; }
+  @keyframes hud-fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes hud-fade-out { from { opacity: 1; } to { opacity: 0; } }
+  .hud-mods { display: flex; gap: 4px; }
+  .hud-mod {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    padding: 2px 8px; border-radius: 4px; font-size: 12px; line-height: 16px;
+    background: var(--hud-bg); color: var(--hud-text); border: 1px solid var(--hud-border);
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .hud-mod.on { background: var(--hud-accent); color: #fff; border-color: var(--hud-accent); box-shadow: 0 0 6px var(--hud-accent); }
+  .hud-mouse { display: flex; gap: 6px; }
+  .hud-btn {
+    width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+    border-radius: 4px; font-size: 12px; line-height: 16px; font-weight: 700;
+    background: var(--hud-bg); color: var(--hud-text); border: 1px solid var(--hud-border);
+    transition: all 0.075s cubic-bezier(0.4, 0, 0.2, 1); user-select: none;
+  }
+  .hud-btn[data-mouse="l"].on { background: #4FC3F7; border-color: #4FC3F7; color: #fff; box-shadow: 0 0 8px #4FC3F788; }
+  .hud-btn[data-mouse="m"].on { background: #A5D6A7; border-color: #A5D6A7; color: #fff; box-shadow: 0 0 8px #A5D6A788; }
+  .hud-btn[data-mouse="r"].on { background: #FF7043; border-color: #FF7043; color: #fff; box-shadow: 0 0 8px #FF704388; }
+  .hud-btn.up { background: #06b6d4; border-color: #06b6d4; color: #fff; box-shadow: 0 0 8px #06b6d488; transition-duration: 0.15s; }
+  .hud-btn.down { background: #d946ef; border-color: #d946ef; color: #fff; box-shadow: 0 0 8px #d946ef88; transition-duration: 0.15s; }
+  .hud-ripple { position: absolute; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #4FC3F7; animation: hud-ripple 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+  @keyframes hud-ripple { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(5); opacity: 0; } }
 
-  @media (max-width: 640px) {
+  /* ---------- アプリの画面 ---------- */
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .shot figcaption { margin-top: 12px; font-size: 14px; color: var(--label); }
+  .shot figcaption b { display: block; color: var(--heading); font-size: 16px; margin-bottom: 2px; }
+  .shot img { width: 100%; height: auto; }
+  .shot .win { filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.16)); }
+  .shot .desk { border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-lg); }
+
+  /* ---------- カードの並び ---------- */
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .persona { padding: 26px 22px; border-top: 4px solid var(--pc, var(--accent)); }
+  .persona .who { font-size: 12.5px; font-weight: 700; color: var(--accent-dim); letter-spacing: 0.06em; margin-bottom: 6px; }
+  .persona h3 { font-size: 18px; font-weight: 800; color: var(--heading); line-height: 1.5; margin-bottom: 10px; }
+  .persona p { font-size: 14px; color: var(--label); }
+  .feat { padding: 20px 22px; border-left: 4px solid var(--accent); }
+  .feat:nth-child(3n+2) { border-left-color: var(--secondary); }
+  .feat h3 { font-size: 16px; font-weight: 700; color: var(--heading); margin-bottom: 4px; }
+  .feat p { font-size: 14px; color: var(--label); }
+  .mini { padding: 24px 20px; text-align: center; }
+  .mini h3 { font-size: 16px; font-weight: 700; color: var(--heading); margin-bottom: 6px; }
+  .mini p { font-size: 13.5px; color: var(--label); }
+  .mini .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 12px; border-radius: 999px; margin-bottom: 10px; background: #d2eefa; color: var(--accent-dim); }
+  .mini .tag.orange { background: #fde3c8; color: #8a4d12; }
+
+  /* ---------- 音の節 ---------- */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+  .split h2 { font-size: clamp(22px, 3.2vw, 32px); font-weight: 800; color: var(--heading); line-height: 1.5; margin-bottom: 14px; }
+  .split p { color: var(--label); font-size: 15px; margin-bottom: 12px; }
+  .split .shot img { width: 100%; }
+
+  /* ---------- 公式パック ---------- */
+  .pack { overflow: hidden; display: flex; flex-direction: column; background: var(--panel); }
+  .pack .cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #10151c; }
+  .pack .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .pack .free { position: absolute; left: 10px; top: 10px; background: var(--accent); color: var(--heading); font-size: 12px; font-weight: 700; padding: 2px 12px; border-radius: 999px; }
+  .pack .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .pack .head { display: flex; align-items: center; gap: 12px; }
+  .pack .head img { width: 48px; height: 48px; border-radius: var(--radius-lg); border: 1px solid var(--border); flex-shrink: 0; }
+  .pack h3 { font-size: 17px; font-weight: 800; color: var(--heading); line-height: 1.4; }
+  .pack .kind { font-size: 12px; color: var(--muted); }
+  .pack .summary { font-size: 14.5px; color: var(--body); }
+  .pack .video-frame { margin-top: auto; }
+  .pack-how { margin-top: 28px; padding: 22px 24px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; }
+  .pack-how img { width: 84px; height: auto; }
+  .pack-how h3 { font-size: 17px; font-weight: 800; color: var(--heading); margin-bottom: 4px; }
+  .pack-how p { font-size: 14.5px; color: var(--label); }
+
+  /* ---------- 始め方 ---------- */
+  .step { padding: 28px 24px; text-align: center; }
+  .step .num {
+    width: 46px; height: 46px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center;
+    font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--heading);
+    background-image: linear-gradient(135deg, var(--accent-lo), var(--accent) 40%, var(--accent-hi));
+  }
+  .step h3 { font-size: 17px; font-weight: 700; color: var(--heading); margin-bottom: 8px; }
+  .step p { font-size: 14px; color: var(--label); }
+
+  /* ---------- よくある質問 ---------- */
+  .faq { max-width: 780px; margin: 0 auto; }
+  details { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--panel); margin-bottom: 10px; overflow: hidden; }
+  summary { padding: 16px 48px 16px 20px; cursor: pointer; font-weight: 700; color: var(--heading); font-size: 15.5px; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--accent-dim); font-size: 22px; font-weight: 400; }
+  details[open] summary::after { content: "−"; }
+  summary:hover { background: var(--canvas); }
+  .faq-body { padding: 0 20px 18px; font-size: 14.5px; color: var(--label); }
+
+  /* ---------- 締め ---------- */
+  .final { padding: 72px 0; background: linear-gradient(135deg, #ffffff 0%, #e9f6fb 60%, #d6eef9 100%); }
+  .final-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 48px; align-items: center; max-width: 900px; }
+  .final-mascot { width: 230px; height: auto; filter: drop-shadow(0 12px 20px rgba(14, 77, 102, 0.18)); }
+  .final-logo { width: 220px; height: auto; margin-bottom: 14px; }
+  .final h2 { font-size: clamp(24px, 3.6vw, 36px); font-weight: 800; color: var(--heading); line-height: 1.45; margin-bottom: 10px; }
+  .final p { color: var(--label); margin-bottom: 22px; font-size: 15.5px; }
+  footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; font-size: 13px; color: var(--label); background: var(--titlebar); }
+  footer strong { color: var(--heading); }
+
+  @media (max-width: 860px) {
+    .hero-grid, .intro-grid, .split { grid-template-columns: minmax(0, 1fr); }
+    .final-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 20px; }
+    .final-grid .cta-row { justify-content: center; }
+    .final-logo { margin-left: auto; margin-right: auto; }
+    .final-mascot { width: 170px; }
+    .hero { padding: 40px 0 44px; }
+    .hero-mascot img { width: 190px; }
+    .hero-mascot .bubble { left: auto; right: calc(50% + 70px); top: 0; white-space: nowrap; }
+    .shots { grid-template-columns: minmax(0, 1fr); }
     .nav-links a:not(.btn) { display: none; }
-    section { padding: 70px 0; }
-    .hud-stage { padding: 20px 16px 28px; }
-    .keycap { min-width: 48px; height: 48px; font-size: 16px; }
+    section { padding: 56px 0; }
+    .watermark { width: 280px; height: 218px; right: -50px; }
+  }
+  @media (max-width: 520px) {
+    .container { padding: 0 16px; }
+    .logo img.type { width: 92px; }
+    .btn { padding: 8px 14px; font-size: 14px; }
+    .btn-lg { padding: 12px 18px; font-size: 16px; width: 100%; }
+    .hero-mascot .bubble { position: static; display: inline-block; margin-bottom: 8px; white-space: normal; }
+    .hero-mascot { text-align: center; }
+    .hero-mascot img { margin: 0 auto; }
+    .pack-how { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+    .demo-volume { margin-left: 0; }
+    .hud { transform: scale(1.15); right: 10px; bottom: 12px; }
+    .demo-now { left: 14px; top: 12px; gap: 10px; max-width: 86%; }
+    .demo-now img { width: 44px; height: 44px; border-radius: 10px; }
+    .demo-now .t { font-size: 16px; }
+    .demo-now .s { font-size: 12px; }
+    .demo-hint { left: 14px; top: 76px; font-size: 14px; }
   }
 </style>
 </head>
@@ -475,504 +386,366 @@
 
 <header>
   <div class="container nav">
-    <a class="logo" href="#"><span class="logo-mark">♪</span>OtoHUD</a>
+    <a class="logo" href="#top" aria-label="OtoHUD">
+      <img class="mark" src="img/icon.webp" alt="" width="192" height="182" />
+      <img class="type" src="img/logo.webp" alt="OtoHUD" width="600" height="107" />
+    </a>
     <nav class="nav-links">
       <a href="#demo">体験デモ</a>
-      <a href="#persona">こんな人に</a>
+      <a href="#screens">アプリの画面</a>
+      <a href="#packs">公式パック</a>
       <a href="#features">機能</a>
-      <a href="#pricing">料金</a>
-      <a href="#faq">FAQ</a>
-      <a href="#download" class="btn btn-primary">無料ダウンロード</a>
+      <a href="#start">始め方</a>
+      <a href="#faq">よくある質問</a>
+      <a class="btn btn-primary" href="https://github.com/animtools/OtoHUD/releases/latest" target="_blank" rel="noopener">無料でダウンロード</a>
     </nav>
   </div>
 </header>
 
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-badge">🪟 Windows 10 / 11 対応 ・ インストール不要のポータブル版</div>
-    <h1>打鍵が、<span class="grad">見える。鳴る。</span><br>ちゃんと伝わる。</h1>
-    <p class="hero-sub">
-      OtoHUD は、キーボードとマウスの操作を<strong>リアルタイムで画面に表示</strong>し、
-      <strong>入力に同期した音</strong>まで鳴らせる入力HUDオーバーレイ。<br>
-      配信・解説動画・プレゼンの「いま何を押したの？」を、ゼロにします。
-    </p>
-    <div class="hero-cta">
-      <a href="#download" class="btn btn-primary btn-lg">⬇ 無料でダウンロード</a>
-      <a href="#demo" class="btn btn-ghost btn-lg">ブラウザで体験する</a>
-    </div>
-    <p class="hero-note">zip を解凍して exe を起動するだけ。本体は無料です。</p>
-
-    <!-- HUD mock -->
-    <div class="hud-stage" aria-hidden="true">
-      <div class="hud-stage-bar">
-        <span class="dot" style="background:#ef4444"></span>
-        <span class="dot" style="background:#f59e0b"></span>
-        <span class="dot" style="background:#22c55e"></span>
-        <span style="margin-left:8px">あなたの配信画面 — OtoHUD overlay</span>
-        <span class="hud-live">LIVE</span>
+<!-- ================= いちばん上 ================= -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-badge">Windows 10 / 11 対応・インストール不要</div>
+      <h1>打鍵が、<span class="mark-sky">見える。</span><span class="mark-orange">鳴る。</span><br>ちゃんと伝わる。</h1>
+      <p class="hero-sub">
+        OtoHUD は、押したキーとマウスの操作を<strong>画面に出し</strong>、<strong>打つたびに音</strong>を鳴らす Windows 向けのアプリです。
+        配信・解説動画・発表の「いま何を押したの？」が、見て聞いて伝わります。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="https://github.com/animtools/OtoHUD/releases/latest" target="_blank" rel="noopener">無料でダウンロード</a>
+        <a class="btn btn-ghost btn-lg" href="#demo">ブラウザで試す</a>
       </div>
-      <div class="hud-row" id="heroHud"></div>
-      <div class="hud-label" id="heroLabel"></div>
-      <div class="sound-wave"><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="note">本体は無料です。全部の機能が使えます。</p>
+    </div>
+    <div class="hero-mascot">
+      <div class="bubble">打つたびに、<br>音が鳴るよ！</div>
+      <img src="img/mascot.webp" alt="OtoHUD のマスコット。ヘッドホンと丸眼鏡のキャラクター" width="553" height="720" />
     </div>
   </div>
 </section>
 
-<!-- ================= DEMO ================= -->
-<section class="demo-sec" id="demo">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-eyebrow">Try it now</span>
-      <h2 class="sec-title">説明はいらない。<br>今、キーボードを叩いてみて。</h2>
-      <p class="sec-lead">これはブラウザ上の簡易シミュレーションです。本物の OtoHUD は、あなたのデスクトップ全体でこれをやります。</p>
+<!-- ================= 紹介の動画 ================= -->
+<section class="alt" id="intro">
+  <div class="container intro-grid">
+    <div>
+      <div class="video-frame">
+        <video id="v-intro" controls preload="none" playsinline poster="img/poster-otohud-intro.webp" src="video/otohud-intro.mp4"></video>
+      </div>
+      <p class="video-note">38秒の紹介の動画です。再生すると音が出ます。</p>
     </div>
-    <div class="demo-box reveal" id="demoBox" tabindex="0" role="application" aria-label="OtoHUD 体験デモ。クリックしてからキーを押すと表示と音を体験できます。">
-      <div class="demo-hint" id="demoHint"><span class="kbd-icon">⌨️</span>ここをクリックして、何かキーを押す</div>
-      <div class="demo-subhint" id="demoSubhint">クリックやスクロールにも反応します 🔊 音が出ます</div>
-      <div class="demo-hud" id="demoHud"><span class="demo-placeholder">— あなたの入力がここに表示されます —</span></div>
-      <div class="demo-controls">
-        <span style="align-self:center;font-size:12.5px;color:var(--muted);font-weight:700">打鍵音:</span>
-        <button class="chip active" data-sound="mech">メカニカル</button>
-        <button class="chip" data-sound="soft">しっとり</button>
-        <button class="chip" data-sound="pop">ポップ</button>
-        <button class="chip" data-sound="off">🔇 ミュート</button>
-      </div>
-    </div>
-    <p class="demo-caption reveal">
-      アプリでは、この音を<strong>公式パック</strong>や自分で選んだ音に差し替えられます。キーごとに音を選んで、あなただけの打鍵音が作れます。
-    </p>
-  </div>
-</section>
-
-<!-- ================= PERSONA ================= -->
-<section id="persona">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-eyebrow">For you</span>
-      <h2 class="sec-title">「伝える人」と「打つのが好きな人」のためのツール</h2>
-    </div>
-    <div class="persona-grid">
-      <div class="persona reveal" style="--pc:#a78bfa">
-        <span class="persona-emoji">🎙️</span>
-        <div class="persona-who">配信者・VTuber</div>
-        <h3>コメント欄の<br>「今なにしたの？」を撲滅</h3>
-        <p>神業も便利技も、<strong>見えなければ存在しないのと同じ</strong>。キー表示＋クリックエフェクトで、視聴者が操作を追える配信に。マウス位置への追従やウィンドウ追従で、ゲームでもお絵描き配信でもレイアウトが崩れません。</p>
-      </div>
-      <div class="persona reveal" style="--pc:#60a5fa">
-        <span class="persona-emoji">🎬</span>
-        <div class="persona-who">解説動画・チュートリアル制作者</div>
-        <h3>キーテロップの手打ち、<br>今日で終わり</h3>
-        <p>録画の段階でショートカットが画面に焼き込まれるから、<strong>編集でテロップを打つ時間がまるごと消えます</strong>。キーの札の形を5種から選んで、動画のトーンにも合わせられる。</p>
-      </div>
-      <div class="persona reveal" style="--pc:#34d399">
-        <span class="persona-emoji">👩‍🏫</span>
-        <div class="persona-who">登壇者・講師・ライブコーディング</div>
-        <h3>ショートカットが<br>そのまま教材になる</h3>
-        <p>「Ctrl+Shift+P です」と口で言うより、画面に出るほうが早い。<strong>アプリ別のショートカット登録</strong>で、操作の名前がそのまま画面に出ます。受講者は目で追うだけ。</p>
-      </div>
-      <div class="persona reveal" style="--pc:#fbbf24">
-        <span class="persona-emoji">🎧</span>
-        <div class="persona-who">打鍵音・ASMR 好き</div>
-        <h3>打つたび、気持ちいい。<br>作業が捗る打鍵体験</h3>
-        <p>キーごとに音を割り当てて、<strong>音量・ピッチ・再生速度まで調整可能</strong>。静電容量風でも、タイプライター風でも。仕事道具が趣味の道具になる。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SOUND ================= -->
-<section class="sound-sec">
-  <div class="container split">
-    <div class="reveal">
-      <span class="sec-eyebrow">Why OtoHUD</span>
-      <h2>キー表示ツールは他にもある。<br><span class="amber">「音」まで設計できる</span>のが<br>OtoHUD。</h2>
-      <p>ただキーを表示するだけなら、選択肢はいくつもあります。OtoHUD が違うのは、<strong>入力イベントひとつひとつに「どの音を、どう鳴らすか」を設計できる</strong>こと。</p>
+    <div class="intro-text">
+      <span class="eyebrow">OtoHUD とは</span>
+      <h2>押したキーが画面に出て、<br>打つたびに音が鳴ります。</h2>
       <ul class="check-list">
-        <li>イベント単位で音を割り当て（ミュート / 音量 / ピッチ / 速度）</li>
-        <li>アプリごとに音声マップを切り替え — エディタでは静かに、ゲームでは派手に</li>
-        <li>公式パック（<code style="font-family:var(--mono);font-size:12.5px;color:var(--accent-pale)">.otopack</code>）で音を追加。署名入りで、アプリが公式の物かを確かめます</li>
+        <li>キーも、ショートカットも、マウスも表示します</li>
+        <li>音は、パックで替えられます</li>
+        <li>見た目は、テーマで着せ替えられます</li>
       </ul>
     </div>
-    <div class="sound-visual reveal">
-      <div class="layer-card">
-        <span class="layer-tag tag-se">SE</span>
-        <div>
-          <div class="lc-title">効果音レイヤー</div>
-          <div class="lc-desc">打鍵音・クリック音・スクロール音。ピッチ揺らぎで機械っぽさを演出</div>
+  </div>
+</section>
+
+<!-- ================= 体験デモ ================= -->
+<section id="demo">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">体験デモ</span>
+      <h2 class="sec-title"><span class="demo-keyboard">まずは、キーボードを打ってみてください。</span><span class="demo-video">まずは、動きを見てみてください。</span></h2>
+      <p class="sec-lead demo-keyboard">表示と音は、アプリと同じ物です。下の札で、音を切り替えられます。</p>
+    </div>
+
+    <div class="demo-wrap demo-keyboard">
+      <div class="demo-window">
+        <div class="demo-titlebar" aria-hidden="true"><i></i><i></i><i></i><span>あなたの画面（デモ）</span></div>
+        <div class="demo-stage" id="demoStage" tabindex="0" role="application" aria-label="OtoHUD の体験デモです。この枠を押すか、Enter を押してからキーを打つと、押したキーの表示と音を試せます。音が出ます。Esc を押すと、デモが止まって枠から出られます。">
+          <div class="demo-bg" id="demoBg"></div>
+          <canvas class="demo-trail" id="demoTrail" aria-hidden="true"></canvas>
+          <div class="demo-fx" id="demoFx"></div>
+          <div class="demo-now show" id="demoNow"><img src="img/icon.webp" alt="" width="64" height="64" /><div><div class="t">内蔵の音</div><div class="s">アプリに最初から入っている音</div></div></div>
+          <p class="demo-hint" id="demoHint">ここを押してから、キーを打ってみてください。<br>音が出ます。</p>
+          <div class="hud" aria-hidden="true">
+            <div class="hud-history" id="hudHistory"></div>
+            <div class="hud-surface">
+              <div class="hud-mods">
+                <div class="hud-mod" data-mod="ctrl">Ctrl</div>
+                <div class="hud-mod" data-mod="shift">Shift</div>
+                <div class="hud-mod" data-mod="alt">Alt</div>
+                <div class="hud-mod" data-mod="win">Win</div>
+              </div>
+              <div class="hud-mouse">
+                <div class="hud-btn" data-mouse="l">L</div>
+                <div class="hud-btn" data-mouse="m">M</div>
+                <div class="hud-btn" data-mouse="r">R</div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="layer-card">
-        <span class="layer-tag tag-pack">.otopack</span>
-        <div>
-          <div class="lc-title">公式パック</div>
-          <div class="lc-desc">音をまとめて追加。入れた音は暗号化して置き、ファイル単体では取り出せません</div>
+        <div class="demo-controls" data-demo-ui>
+          <span class="lbl">鳴らす音</span>
+          <button class="chip active" type="button" data-sound="builtin" aria-pressed="true">内蔵の音</button>
+          <button class="chip" type="button" data-sound="snappy_tactile" aria-pressed="false">瞬発タクタイル</button>
+          <button class="chip" type="button" data-sound="holographic_neon" aria-pressed="false">近未来ホログラム</button>
+          <button class="chip" type="button" data-sound="wood_bamboo" aria-pressed="false">木と竹</button>
+          <label class="demo-volume"><span class="lbl">全体の音量</span>
+            <input type="range" id="demoVolume" min="0" max="100" step="1" value="20" />
+            <output id="demoVolumeOut" for="demoVolume">20%</output>
+          </label>
         </div>
+        <div class="demo-status" id="demoStatus" role="status"></div>
       </div>
-      <div class="layer-card">
-        <span class="layer-tag tag-pack">THEME</span>
-        <div>
-          <div class="lc-title">テーマ</div>
-          <div class="lc-desc">HUD の見た目の一式。組み込みテーマ3種から選べ、テーマのファイルも取り込めます</div>
+      <p class="demo-caption">Esc を押すか、枠の外を押すと、デモが止まります。</p>
+    </div>
+
+    <div class="demo-wrap demo-video">
+      <div class="video-frame">
+        <video id="v-short" controls preload="none" playsinline poster="img/poster-otohud-intro-short.webp" src="video/otohud-intro-short.mp4"></video>
+      </div>
+      <p class="demo-caption">体験デモは、キーボードのある PC で試せます。動画は、再生すると音が出ます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= アプリの画面 ================= -->
+<section class="alt" id="screens">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">アプリの画面</span>
+      <h2 class="sec-title">HUD と、設定の窓です。</h2>
+    </div>
+    <div class="shots">
+      <figure class="shot">
+        <img class="desk" src="img/shot-overlay-shortcut.webp" alt="HUD の画面。暗い画面の上に、押したキーの明るい札が縦に並び、Ctrl+S の札と、空色に点灯した Ctrl の表示が出ている" width="1280" height="720" loading="lazy" />
+        <figcaption><b>押したキーが、札になって出ます</b></figcaption>
+      </figure>
+      <figure class="shot">
+        <img class="desk" src="img/shot-overlay-mouse.webp" alt="HUD の画面。マウスの左ボタンの表示が光り、クリックした場所に波紋が出ている" width="1280" height="720" loading="lazy" />
+        <figcaption><b>マウスのボタンと、クリックの場所も出ます</b></figcaption>
+      </figure>
+      <figure class="shot">
+        <img class="win" src="img/shot-store-mixed-grid.webp" alt="設定の窓の「公式ストア」のタブ。無料の公式パック3本のカードが並んでいる" width="1120" height="720" loading="lazy" />
+        <figcaption><b>「公式ストア」</b>公式パックを、アプリの中から追加できます。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img class="win" src="img/shot-library.webp" alt="設定の窓の「ライブラリ」のタブ。追加した公式パック3本の表紙が並んでいる" width="1120" height="720" loading="lazy" />
+        <figcaption><b>「ライブラリ」</b>追加したパックが並びます。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= こんな人に ================= -->
+<section id="persona">
+  <div class="watermark" aria-hidden="true"></div>
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">こんな人に</span>
+      <h2 class="sec-title">「伝える人」と「打つのが好きな人」へ。</h2>
+    </div>
+    <div class="grid-4">
+      <div class="card persona">
+        <div class="who">配信者・VTuber</div>
+        <h3>「今なにしたの？」に、画面が答えます</h3>
+        <p>キーの表示とクリックのエフェクトで、見ている人が操作を追えます。</p>
+      </div>
+      <div class="card persona" style="--pc:#fbb26d">
+        <div class="who">解説動画・チュートリアルを作る人</div>
+        <h3>キーのテロップを、手で打たなくて済みます</h3>
+        <p>録画の時点で、ショートカットが画面に入ります。</p>
+      </div>
+      <div class="card persona">
+        <div class="who">登壇者・講師・ライブコーディング</div>
+        <h3>ショートカットが、そのまま教材になります</h3>
+        <p>口で言うより、画面に出るほうが早く伝わります。</p>
+      </div>
+      <div class="card persona" style="--pc:#fbb26d">
+        <div class="who">打鍵音・ASMR が好きな人</div>
+        <h3>打つたびに、気持ちのよい音が鳴ります</h3>
+        <p>パックを足せば、音の雰囲気をまとめて替えられます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 音 ================= -->
+<section class="alt" id="sound">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">OtoHUD ならでは</span>
+      <h2>キーを出すだけではありません。<br><span class="mark-orange">「音」まで選べます。</span></h2>
+      <ul class="check-list">
+        <li>キーやクリックごとに、鳴らす音を選べます</li>
+        <li>使っているアプリごとに、音を切り替えられます</li>
+        <li>公式パックで、音をまとめて替えられます</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <img class="win" src="img/shot-shortcuts.webp" alt="設定の窓の「音とキー」のタブ。鳴らす音の選択、全体の音量、キーごとの音の一覧が出ている" width="1120" height="720" loading="lazy" />
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 公式パック ================= -->
+<section id="packs">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">公式パック</span>
+      <h2 class="sec-title">無料の公式パックが、3本あります。</h2>
+      <p class="sec-lead">音をまとめて替えられるパックです。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card pack">
+        <div class="cover"><img src="img/pack-snappy_tactile-cover.webp" alt="「瞬発タクタイル」の表紙" width="720" height="720" loading="lazy" /><span class="free">無料</span></div>
+        <div class="body">
+          <div class="head"><img src="img/pack-snappy_tactile-icon.webp" alt="" width="160" height="160" loading="lazy" /><div><h3>瞬発タクタイル</h3><div class="kind">音のパック</div></div></div>
+          <p class="summary">乾いて歯切れのよい、手応えのクリック音</p>
+          <div class="video-frame">
+            <video id="v-snappy" controls preload="none" playsinline poster="img/poster-snappy_tactile.webp" src="video/snappy_tactile.mp4" aria-label="「瞬発タクタイル」の音を聴ける動画（18秒）"></video>
+          </div>
         </div>
+      </article>
+      <article class="card pack">
+        <div class="cover"><img src="img/pack-holographic_neon-cover.webp" alt="「近未来ホログラム」の表紙" width="720" height="720" loading="lazy" /><span class="free">無料</span></div>
+        <div class="body">
+          <div class="head"><img src="img/pack-holographic_neon-icon.webp" alt="" width="160" height="160" loading="lazy" /><div><h3>近未来ホログラム</h3><div class="kind">音のパック</div></div></div>
+          <p class="summary">空気を含んだ、短いデジタルの音</p>
+          <div class="video-frame">
+            <video id="v-holo" controls preload="none" playsinline poster="img/poster-holographic_neon.webp" src="video/holographic_neon.mp4" aria-label="「近未来ホログラム」の音を聴ける動画（18秒）"></video>
+          </div>
+        </div>
+      </article>
+      <article class="card pack">
+        <div class="cover"><img src="img/pack-wood_bamboo-cover.webp" alt="「木と竹」の表紙" width="720" height="720" loading="lazy" /><span class="free">無料</span></div>
+        <div class="body">
+          <div class="head"><img src="img/pack-wood_bamboo-icon.webp" alt="" width="160" height="160" loading="lazy" /><div><h3>木と竹</h3><div class="kind">音のパック</div></div></div>
+          <p class="summary">竹と木を軽く打つ、やわらかな音</p>
+          <div class="video-frame">
+            <video id="v-wood" controls preload="none" playsinline poster="img/poster-wood_bamboo.webp" src="video/wood_bamboo.mp4" aria-label="「木と竹」の音を聴ける動画（18秒）"></video>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="card pack-how">
+      <img src="img/mascot.webp" alt="" width="553" height="720" loading="lazy" />
+      <div>
+        <h3>入れ方は、「ダウンロード」を押すだけです。</h3>
+        <p>アプリの <strong>「公式ストア」</strong> のタブで <strong>「ダウンロード」</strong> を押すと、そのまま追加されます。動画は、再生すると音が出ます。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= FEATURES ================= -->
-<section id="features">
+<!-- ================= 機能 ================= -->
+<section class="alt" id="features">
   <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-eyebrow">Features</span>
-      <h2 class="sec-title">「ちょうどいい」を突き詰めた機能たち</h2>
-      <p class="sec-lead">多機能なのに散らからない。必要なものだけを画面に出す設計です。</p>
+    <div class="sec-head">
+      <span class="eyebrow">機能</span>
+      <h2 class="sec-title">必要な物だけを、画面に出せます。</h2>
     </div>
-    <div class="feat-grid">
-      <div class="feat reveal"><div class="feat-icon">⌨️</div><div><h3>キー履歴表示 × 5つの形</h3><p>キーの札の形を、バッジ / キーキャップ / ピル / ゴースト / チップから選択。履歴のフェード、修飾キーのバー表示、「ショートカットだけ表示」モードも。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">🖱️</div><div><h3>マウスの動きも</h3><p>L/M/R ボタン・座標・軌跡・スクロール強調。クリックはリップル / フラッシュ / アイコンで演出。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">📌</div><div><h3>賢い表示位置</h3><p>画面固定、マウスのいるモニターへ追従、特定ウィンドウやアクティブウィンドウに追従。マウスが近づいたら反対側へよける機能付き。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">🗂️</div><div><h3>アプリ別ショートカット</h3><p>登録したアプリを実行ファイルの名前で見分けて、そのアプリ用のショートカットラベルと音に切り替え。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">🎨</div><div><h3>徹底的にカスタム</h3><p>フォント・サイズ・HUD スケール・色・不透明度。組み込みテーマ3種で見た目を丸ごと切り替え。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">💾</div><div><h3>ポータブル設計</h3><p>設定と入れたパックは、解凍したフォルダの中の OtoHUDData に保存。バックアップや引っ越しはフォルダのコピーで済みます。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">🔕</div><div><h3>邪魔しない常駐</h3><p>システムトレイに静かに常駐。表示のオンオフはトレイメニューから一発。二重起動しても既存ウィンドウが前面に出るだけ。</p></div></div>
-      <div class="feat reveal"><div class="feat-icon">🔐</div><div><h3>素材を守る暗号化</h3><p>入れたパックの音は暗号化して置き、ファイル単体では取り出して鳴らせません。公式パックは署名で本物かを確かめます。</p></div></div>
+    <div class="grid-3">
+      <div class="card feat"><h3>キーの表示</h3><p>札の形を5種から選べます。<strong>「ショートカットのみ表示」</strong> も選べます。</p></div>
+      <div class="card feat"><h3>マウスの表示</h3><p>ボタン・軌跡・スクロールと、クリックのエフェクトを出せます。</p></div>
+      <div class="card feat"><h3>置き場所</h3><p>画面の決まった位置にも、ウィンドウに付けて動かす形にもできます。</p></div>
+      <div class="card feat"><h3>アプリごとの切り替え</h3><p>使っているアプリに合わせて、ショートカットの表示名と音を切り替えます。</p></div>
+      <div class="card feat"><h3>見た目</h3><p>書体・大きさ・色を変えられます。組み込みテーマは3種あります。</p></div>
+      <div class="card feat"><h3>常駐</h3><p>システムトレイに常駐します。表示のオンとオフは、トレイから切り替えられます。</p></div>
+    </div>
+    <p class="note center">くわしくは <a href="https://github.com/animtools/OtoHUD/blob/main/USER_GUIDE.md" target="_blank" rel="noopener">使い方（USER_GUIDE）</a> にあります。</p>
+  </div>
+</section>
+
+<!-- ================= 始め方 ================= -->
+<section id="start">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">始め方</span>
+      <h2 class="sec-title">準備は、3つだけです。</h2>
+      <p class="sec-lead">本体は無料です。インストーラーも、管理者の権限も要りません。</p>
+    </div>
+    <div class="grid-3">
+      <div class="card step"><div class="num">1</div><h3>zip をダウンロードします</h3><p><a href="https://github.com/animtools/OtoHUD/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> から zip を受け取って、好きなフォルダに解凍します。</p></div>
+      <div class="card step"><div class="num">2</div><h3>exe を起動します</h3><p><code>otohud.exe</code> をダブルクリックします。システムトレイに常駐します。</p></div>
+      <div class="card step"><div class="num">3</div><h3>キーを打ちます</h3><p>HUD がデスクトップの上に出ます。配信や録画には、そのまま映ります。</p></div>
+    </div>
+    <p class="note center">初めて起動するとき、Windows が青い警告の画面（Windows によって PC が保護されました）を出すことがあります。"詳細情報" を押し、出てきた "実行" のボタンを押すと起動します。</p>
+  </div>
+</section>
+
+<!-- ================= 安心 ================= -->
+<section class="alt" id="trust">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">安心して使うために</span>
+      <h2 class="sec-title">入力は残しません。送りません。</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card mini"><span class="tag">入力</span><h3>残さない・送らない</h3><p>押したキーとマウスの動きは、HUD に出すのと音を鳴らすのに使うだけです。</p></div>
+      <div class="card mini"><span class="tag orange">通信</span><h3>公式パックのためだけ</h3><p>ネットワークに出るのは、公式パックの一覧と画像を読むときと、パックを受け取るときだけです。</p></div>
+      <div class="card mini"><span class="tag">無料</span><h3>本体は無料です</h3><p>全部の機能が使えます。いま配っている公式パック（3本）も無料です。</p></div>
     </div>
   </div>
 </section>
 
-<!-- ================= STEPS ================= -->
-<section>
+<!-- ================= よくある質問 ================= -->
+<section id="faq">
   <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-eyebrow">Get started</span>
-      <h2 class="sec-title">セットアップは、たったの3ステップ</h2>
-      <p class="sec-lead">インストーラーなし。管理者権限なし。気に入らなければフォルダごと削除するだけ。</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal">
-        <div class="step-num">1</div>
-        <h3>zip をダウンロード</h3>
-        <p>GitHub Releases から <code>OtoHUD-v&lt;バージョン&gt;-portable-x64.zip</code> を入手して、好きなフォルダに解凍。</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">2</div>
-        <h3>exe を起動</h3>
-        <p><code>otohud.exe</code> をダブルクリック。システムトレイに常駐し、すぐにオーバーレイが使えます。</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">3</div>
-        <h3>配信画面に載せる</h3>
-        <p>あとは配信・録画するだけ。HUD はデスクトップに直接オーバーレイ表示されます。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= TRUST ================= -->
-<section style="padding-top:0">
-  <div class="container">
-    <div class="trust-grid">
-      <div class="trust reveal"><div class="t-icon">🧳</div><h3>ポータブル</h3><p>インストール不要。設定とパックは解凍したフォルダの中に入り、PC を替えてもフォルダコピーで引っ越せます。</p></div>
-      <div class="trust reveal"><div class="t-icon">🪶</div><h3>軽く常駐</h3><p>システムトレイに常駐。常駐していることを忘れる軽さを目指しています。</p></div>
-      <div class="trust reveal"><div class="t-icon">🖥️</div><h3>Windows 10 / 11</h3><p>Windows 10 1803 以降と Windows 11 に対応。WebView2（標準搭載）だけで動きます。</p></div>
-      <div class="trust reveal"><div class="t-icon">🔒</div><h3>入力は残さない・送らない</h3><p>押したキーは HUD と音に使うだけ。保存も送信もしません。通信は公式パックの一覧を読むときだけ。</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PRICING ================= -->
-<section id="pricing" style="padding-top:0">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-eyebrow">Pricing</span>
-      <h2 class="sec-title">本体は無料。公式パックは買い切り。</h2>
-      <p class="sec-lead">お金を払わないと使えない機能はありません。月額の使い放題もありません。</p>
-    </div>
-    <div class="trust-grid">
-      <div class="trust reveal"><div class="t-icon">🆓</div><h3>アプリ本体</h3><p>無料。全部の機能が使えます。収益化している配信・動画でも使えます。</p></div>
-      <div class="trust reveal"><div class="t-icon">🎵</div><h3>公式パック</h3><p>無料の物と有料の物があります。アプリの「公式ストア」のタブに並びます。</p></div>
-      <div class="trust reveal"><div class="t-icon">🛒</div><h3>有料の公式パック</h3><p>買い切りです。まだ売り出していません。売り出したら「公式ストア」に並びます。</p></div>
-      <div class="trust reveal"><div class="t-icon">ℹ️</div><h3>All-Access について</h3><p>animtools のほかのアプリの月額「All-Access」に、OtoHUD の公式パックは含まれません。</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FAQ ================= -->
-<section id="faq" style="padding-top:20px">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-eyebrow">FAQ</span>
+    <div class="sec-head">
+      <span class="eyebrow">よくある質問</span>
       <h2 class="sec-title">よくある質問</h2>
     </div>
-    <div class="faq reveal">
+    <div class="faq">
       <details>
         <summary>インストールは必要ですか？</summary>
-        <div class="faq-body">不要です。zip を解凍して <code style="font-family:var(--mono)">otohud.exe</code> を起動するだけ。設定と入れたパックは解凍したフォルダの中に保存されます。消し方は<a href="https://github.com/animtools/OtoHUD/blob/main/USER_GUIDE.md#9-データの置き場と消し方">使い方の「データの置き場と消し方」</a>にあります。</div>
-      </details>
-      <details>
-        <summary>配信ソフト（OBS など）でどう映せばいいですか？</summary>
-        <div class="faq-body">OtoHUD はデスクトップに直接オーバーレイ表示するので、画面キャプチャやウィンドウキャプチャに自然に映り込みます。表示位置はモニター指定・アンカー・オフセットで細かく調整でき、特定ウィンドウへの追従も可能です。</div>
-      </details>
-      <details>
-        <summary>ゲーム中でも使えますか？</summary>
-        <div class="faq-body">デスクトップ上のオーバーレイとして動作します。ボーダーレス（仮想フルスクリーン）ウィンドウでのプレイと相性が良く、マウスのいるモニターへの追従やアクティブウィンドウ追従も利用できます。</div>
-      </details>
-      <details>
-        <summary>パスワード入力なども表示されてしまいませんか？</summary>
-        <div class="faq-body">表示のオン/オフはシステムトレイからワンクリックで切り替えられます。パスワード入力などの場面ではオーバーレイを一時的にオフにする運用をおすすめします。</div>
-      </details>
-      <details>
-        <summary>音は自分で用意したものを使えますか？</summary>
-        <div class="faq-body">使えます。キーごとに音のファイルを選べるほか、<code style="font-family:var(--mono)">.otopack</code> 形式のパックを追加して、まとめて音を入れ替えられます。</div>
+        <div class="faq-body">必要ありません。zip を解凍して <code>otohud.exe</code> を起動するだけです。消し方は<a href="https://github.com/animtools/OtoHUD/blob/main/USER_GUIDE.md#9-データの置き場と消し方" target="_blank" rel="noopener">使い方の「データの置き場と消し方」</a>にあります。</div>
       </details>
       <details>
         <summary>お金はかかりますか？</summary>
-        <div class="faq-body">アプリ本体は無料です。お金がかかるのは有料の公式パックだけで、売り方は買い切りです。月額の使い放題はありません。有料の公式パックはまだ売り出していません。animtools のほかのアプリの月額「All-Access」に、OtoHUD の公式パックは含まれません。</div>
+        <div class="faq-body">本体は無料です。全部の機能が使えます。いま配っている公式パック（3本）も無料です。</div>
       </details>
       <details>
-        <summary>押したキーは保存・送信されますか？</summary>
-        <div class="faq-body">されません。押したキーやマウスの動きは、HUD に出すのと音を鳴らすのに使うだけです。アプリがネットワークに出るのは、公式パックの一覧とその画像を読むときだけです。</div>
+        <summary>配信ソフト（OBS など）では、どう映せばよいですか？</summary>
+        <div class="faq-body">HUD はデスクトップの上に直接出るので、画面キャプチャやウィンドウキャプチャにそのまま映ります。</div>
       </details>
       <details>
-        <summary>動作環境を教えてください</summary>
-        <div class="faq-body">Windows 10 1803 以降、または Windows 11。Microsoft Edge WebView2 Runtime が必要ですが、通常は OS に標準搭載されています。</div>
+        <summary>パスワードを打つときも、画面に出てしまいませんか？</summary>
+        <div class="faq-body">HUD は押したキーを画面に出します。配信中・録画中にパスワードなどを打つときは、システムトレイから HUD を隠すか、アプリを終了してください。</div>
+      </details>
+      <details>
+        <summary>押したキーは、保存・送信されますか？</summary>
+        <div class="faq-body">されません。押したキーやマウスの動きは、HUD に出すのと音を鳴らすのに使うだけです。</div>
+      </details>
+      <details>
+        <summary>動作環境を教えてください。</summary>
+        <div class="faq-body">Windows 10 1803 以降、または Windows 11 です。Microsoft Edge WebView2 Runtime が必要ですが、ふつうは OS に入っています。</div>
       </details>
     </div>
   </div>
 </section>
 
-<!-- ================= FINAL CTA ================= -->
-<section class="final-cta" id="download">
-  <div class="container reveal">
-    <h2>次の配信から、<br>「伝わる画面」にしませんか。</h2>
-    <p>zip を解凍して起動するだけ。1分後には、あなたの打鍵が見えて、鳴っています。</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary btn-lg" href="https://github.com/animtools/OtoHUD/releases/latest" target="_blank" rel="noopener">⬇ GitHub Releases からダウンロード</a>
+<!-- ================= 締め ================= -->
+<section class="final alt" id="download">
+  <div class="container final-grid">
+    <img class="final-mascot" src="img/mascot.webp" alt="" width="553" height="720" loading="lazy" />
+    <div>
+      <img class="final-logo" src="img/logo.webp" alt="OtoHUD" width="600" height="107" loading="lazy" />
+      <h2>打つたびに、音が鳴る。<br>次の配信から、「伝わる画面」に。</h2>
+      <p>zip を解凍して起動するだけです。本体は無料です。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="https://github.com/animtools/OtoHUD/releases/latest" target="_blank" rel="noopener">無料でダウンロード</a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/animtools/OtoHUD/blob/main/USER_GUIDE.md" target="_blank" rel="noopener">使い方を読む</a>
+      </div>
     </div>
-    <p class="hero-note" style="margin-top:16px">Windows 10 1803+ / Windows 11 ・ ポータブル zip ・ WebView2（標準搭載）で動作</p>
   </div>
 </section>
 
 <footer>
   <div class="container">
-    <p><strong style="color:var(--heading)">OtoHUD</strong> — 入力を見える化し、音で聴かせる入力HUDオーバーレイ</p>
-    <p style="margin-top:8px">© 2026 animtools (Shinosuke). OtoHUD はオープンソースではありません。利用条件は <a href="https://github.com/animtools/OtoHUD/blob/main/TERMS.md">利用規約</a> をご確認ください。</p>
+    <p><strong>OtoHUD</strong> — 入力を画面に出し、音で伝える Windows 向けのアプリです。</p>
+    <p style="margin-top:6px">© 2026 animtools (Shinosuke). OtoHUD はオープンソースではありません。利用の条件は <a href="https://github.com/animtools/OtoHUD/blob/main/TERMS.md" target="_blank" rel="noopener">利用規約</a> をご確認ください。</p>
   </div>
 </footer>
 
-<script>
-(() => {
-  "use strict";
-
-  /* ========== Scroll reveal ========== */
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-
-  /* ========== Hero HUD auto-play ========== */
-  const heroHud = document.getElementById("heroHud");
-  const heroLabel = document.getElementById("heroLabel");
-  const scenes = [
-    { keys: ["Ctrl", "C"], label: "コピー" },
-    { keys: ["Ctrl", "V"], label: "貼り付け" },
-    { keys: ["Ctrl", "Shift", "P"], label: "コマンドパレット" },
-    { keys: ["Alt", "Tab"], label: "ウィンドウ切り替え" },
-    { keys: ["Win", "Shift", "S"], label: "スクリーンショット" },
-    { keys: ["Ctrl", "Z"], label: "元に戻す" },
-  ];
-  let sceneIdx = 0;
-  function keycapEl(txt, small) {
-    const k = document.createElement("span");
-    k.className = "keycap" + (small ? " small" : "");
-    k.textContent = txt;
-    return k;
-  }
-  function playScene() {
-    const s = scenes[sceneIdx];
-    sceneIdx = (sceneIdx + 1) % scenes.length;
-    heroHud.innerHTML = "";
-    heroLabel.style.opacity = 0;
-    s.keys.forEach((key, i) => {
-      setTimeout(() => {
-        if (i > 0) {
-          const p = document.createElement("span");
-          p.className = "plus"; p.textContent = "+";
-          heroHud.appendChild(p);
-        }
-        heroHud.appendChild(keycapEl(key));
-        if (i === s.keys.length - 1) {
-          setTimeout(() => { heroLabel.textContent = s.label; heroLabel.style.opacity = 1; }, 180);
-        }
-      }, i * 220);
-    });
-  }
-  playScene();
-  setInterval(playScene, 3200);
-
-  /* ========== WebAudio key sounds ========== */
-  let actx = null;
-  let soundMode = "mech"; // mech | soft | pop | off
-  function ensureAudio() {
-    if (!actx) {
-      try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return null; }
-    }
-    if (actx.state === "suspended") actx.resume();
-    return actx;
-  }
-  function playKeySound(isDown = true) {
-    if (soundMode === "off") return;
-    const ctx = ensureAudio();
-    if (!ctx) return;
-    const t = ctx.currentTime;
-    const master = ctx.createGain();
-    master.connect(ctx.destination);
-
-    if (soundMode === "mech") {
-      // click transient: filtered noise burst + short square blip
-      const nDur = 0.045;
-      const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * nDur), ctx.sampleRate);
-      const d = buf.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
-      const src = ctx.createBufferSource(); src.buffer = buf;
-      const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass";
-      bp.frequency.value = 2400 + Math.random() * 1400;
-      bp.Q.value = 1.2;
-      const ng = ctx.createGain();
-      ng.gain.setValueAtTime(isDown ? 0.5 : 0.28, t);
-      src.connect(bp).connect(ng).connect(master);
-      src.start(t);
-
-      const osc = ctx.createOscillator();
-      osc.type = "square";
-      osc.frequency.value = 140 + Math.random() * 60;
-      const og = ctx.createGain();
-      og.gain.setValueAtTime(0.12, t);
-      og.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
-      osc.connect(og).connect(master);
-      osc.start(t); osc.stop(t + 0.06);
-    } else if (soundMode === "soft") {
-      // thock: low sine with fast decay + tiny noise
-      const osc = ctx.createOscillator();
-      osc.type = "sine";
-      const f = 180 + Math.random() * 40;
-      osc.frequency.setValueAtTime(f, t);
-      osc.frequency.exponentialRampToValueAtTime(f * 0.6, t + 0.09);
-      const og = ctx.createGain();
-      og.gain.setValueAtTime(isDown ? 0.4 : 0.2, t);
-      og.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
-      osc.connect(og).connect(master);
-      osc.start(t); osc.stop(t + 0.12);
-
-      const nDur = 0.02;
-      const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * nDur), ctx.sampleRate);
-      const d = buf.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
-      const src = ctx.createBufferSource(); src.buffer = buf;
-      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1200;
-      const ng = ctx.createGain(); ng.gain.value = 0.15;
-      src.connect(lp).connect(ng).connect(master);
-      src.start(t);
-    } else if (soundMode === "pop") {
-      // bubbly pop: pitch-swept sine
-      const osc = ctx.createOscillator();
-      osc.type = "sine";
-      const base = 500 + Math.random() * 300;
-      osc.frequency.setValueAtTime(base, t);
-      osc.frequency.exponentialRampToValueAtTime(base * 2.2, t + 0.03);
-      osc.frequency.exponentialRampToValueAtTime(base * 0.9, t + 0.08);
-      const og = ctx.createGain();
-      og.gain.setValueAtTime(isDown ? 0.3 : 0.16, t);
-      og.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-      osc.connect(og).connect(master);
-      osc.start(t); osc.stop(t + 0.11);
-    }
-  }
-
-  /* ========== Demo HUD ========== */
-  const demoBox = document.getElementById("demoBox");
-  const demoHud = document.getElementById("demoHud");
-  const demoHint = document.getElementById("demoHint");
-  const demoSubhint = document.getElementById("demoSubhint");
-  let armed = false;
-  const MAX_KEYS = 7;
-
-  const keyNames = {
-    " ": "Space", "Escape": "Esc", "ArrowUp": "↑", "ArrowDown": "↓",
-    "ArrowLeft": "←", "ArrowRight": "→", "Backspace": "⌫", "Enter": "⏎",
-    "Tab": "Tab", "CapsLock": "Caps", "Delete": "Del", "Meta": "Win",
-    "Control": "Ctrl", "Shift": "Shift", "Alt": "Alt",
-  };
-  function labelForKey(e) {
-    if (keyNames[e.key]) return keyNames[e.key];
-    if (e.key.length === 1) return e.key.toUpperCase();
-    return e.key;
-  }
-  function pushCap(text, small) {
-    const ph = demoHud.querySelector(".demo-placeholder");
-    if (ph) ph.remove();
-    const cap = keycapEl(text, small);
-    demoHud.appendChild(cap);
-    while (demoHud.children.length > MAX_KEYS) demoHud.removeChild(demoHud.firstChild);
-    // fade out then remove
-    setTimeout(() => cap.classList.add("fading"), 2200);
-    setTimeout(() => { if (cap.parentNode) cap.remove(); }, 2900);
-  }
-  function arm() {
-    if (armed) return;
-    armed = true;
-    demoBox.classList.add("armed");
-    demoHint.innerHTML = '<span class="kbd-icon">🎹</span>いいね。好きなだけ打ってみて';
-    demoSubhint.textContent = "修飾キー同時押し、矢印キー、クリック、スクロール — 全部反応します";
-    ensureAudio();
-  }
-  demoBox.addEventListener("click", (e) => {
-    if (!armed) { arm(); return; }
-    if (e.target.closest(".chip")) return;
-    pushCap("🖱 Click", true);
-    playKeySound(true);
-  });
-  demoBox.addEventListener("focus", arm);
-  document.addEventListener("keydown", (e) => {
-    if (!armed) return;
-    // don't hijack typing in other page contexts; demo owns the page while armed & box visible
-    const rect = demoBox.getBoundingClientRect();
-    const visible = rect.bottom > 0 && rect.top < innerHeight;
-    if (!visible) return;
-    if (e.repeat) return;
-    // prevent page scroll on space/arrows while demoing
-    if ([" ", "ArrowUp", "ArrowDown", "Tab"].includes(e.key)) e.preventDefault();
-    const mods = [];
-    if (e.ctrlKey && e.key !== "Control") mods.push("Ctrl");
-    if (e.shiftKey && e.key !== "Shift") mods.push("Shift");
-    if (e.altKey && e.key !== "Alt") mods.push("Alt");
-    if (e.metaKey && e.key !== "Meta") mods.push("Win");
-    const label = mods.length ? mods.join("+") + "+" + labelForKey(e) : labelForKey(e);
-    pushCap(label, label.length > 6);
-    playKeySound(true);
-  });
-  demoBox.addEventListener("wheel", (e) => {
-    if (!armed) return;
-    e.preventDefault();
-    pushCap(e.deltaY < 0 ? "⤒ Scroll" : "⤓ Scroll", true);
-    playKeySound(false);
-  }, { passive: false });
-
-  /* ========== Sound mode chips ========== */
-  document.querySelectorAll(".chip").forEach(chip => {
-    chip.addEventListener("click", () => {
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      chip.classList.add("active");
-      soundMode = chip.dataset.sound;
-      arm();
-      if (soundMode !== "off") playKeySound(true);
-    });
-  });
-})();
-</script>
+<script src="synth.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>
